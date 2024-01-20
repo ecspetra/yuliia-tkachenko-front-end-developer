@@ -4,7 +4,7 @@ interface PropsType {
 	className: string
 }
 
-const BackgroundShape: FC<PropsType> = ({ className }) => (
+const BackgroundLinesShape: FC<PropsType> = ({ className }) => (
 	<svg
 		xmlns='http://www.w3.org/2000/svg'
 		shapeRendering='geometricPrecision'
@@ -39,4 +39,4 @@ const BackgroundShape: FC<PropsType> = ({ className }) => (
 		</g>
 	</svg>
 )
-export default BackgroundShape
+export default BackgroundLinesShape
