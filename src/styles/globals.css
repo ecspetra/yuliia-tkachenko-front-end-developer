@@ -139,73 +139,39 @@ body.scroll-blocked {
 	}
 }
 
-/* Skills: gradient stage with a cut corner */
 .skills-stage {
 	--skills-stage-cut: 56px;
-	position: relative;
-	margin-inline: auto;
-	max-width: 60rem;
-	padding: clamp(2.25rem, 5vw, 4.5rem) clamp(1.25rem, 4vw, 3.5rem);
+}
+
+.skills-stage::before {
+	content: '';
+	position: absolute;
+	inset: 0;
+	z-index: -1;
+	background-color: rgb(255 255 255 / 0.1);
+	-webkit-backdrop-filter: blur(24px) saturate(140%);
+	backdrop-filter: blur(24px) saturate(140%);
 	clip-path: polygon(
-		0 0,
-		calc(100% - var(--skills-stage-cut)) 0,
-		100% var(--skills-stage-cut),
+		var(--skills-stage-cut) 0,
+		100% 0,
 		100% 100%,
-		0 100%
+		0 100%,
+		0 var(--skills-stage-cut)
 	);
 }
 
-@keyframes skills-stage-reveal {
-	from {
-		clip-path: polygon(0 0, 0 0, 0 0, 0 100%, 0 100%);
-	}
-	to {
-		clip-path: polygon(
-			0 0,
-			calc(100% - var(--skills-stage-cut)) 0,
-			100% var(--skills-stage-cut),
-			100% 100%,
-			0 100%
-		);
-	}
-}
-
-@supports (animation-timeline: view()) {
-	@media (prefers-reduced-motion: no-preference) {
-		.skills-stage {
-			animation: skills-stage-reveal linear both;
-			animation-timeline: view();
-			animation-range: entry 10% cover 40%;
-		}
-	}
-}
-
-.skills-list {
-	position: relative;
-	display: flex;
-	flex-wrap: wrap;
-	justify-content: center;
-	gap: 0.3em 0.35em;
-	font-size: clamp(1.625rem, 4vw, 3.25rem);
-	line-height: 1.1;
-	letter-spacing: -0.025em;
-	font-weight: 800;
-	color: rgb(9 9 11);
-}
-
-.skills-list__item {
-	padding: 0.05em 0.3em;
-	border-radius: 0.2em;
-	white-space: nowrap;
-	cursor: default;
-	transition:
-		background-color 0.25s ease-out,
-		color 0.25s ease-out,
-		transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-.skills-list__item:hover {
-	background-color: rgb(9 9 11);
-	color: #fafafa;
-	transform: translateY(-0.12em);
+.skills-stage::after {
+	--skills-stage-inner-cut: calc(var(--skills-stage-cut) - 0.586px);
+	content: '';
+	position: absolute;
+	inset: 1px;
+	z-index: -1;
+	background-color: rgb(9 9 11 / 0.6);
+	clip-path: polygon(
+		var(--skills-stage-inner-cut) 0,
+		100% 0,
+		100% 100%,
+		0 100%,
+		0 var(--skills-stage-inner-cut)
+	);
 }
