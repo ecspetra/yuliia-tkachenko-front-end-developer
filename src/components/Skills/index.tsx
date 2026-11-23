@@ -1,6 +1,6 @@
 import BackgroundLinesShape from '@/app/assets/images/BackgroundLinesShape'
 import Title from '@/app/components/Title'
-import SkillsItem from '@/components/Skills/SkillsItem'
+import SkillsList from '@/components/Skills/SkillsList'
 import { SKILLS_LIST } from '@/constants/skillsList'
 import dynamic from 'next/dynamic'
 
@@ -21,7 +21,7 @@ const CircleShape = dynamic(() => import('@/app/assets/images/CircleShape'), {
 const Skills = () => {
 	return (
 		<div
-			className='relative pt-20 2xl:pt-40 pb-40 2xl:pb-20 w-screen overflow-hidden'
+			className='relative pt-20 2xl:pt-40 pb-16 2xl:pb-40 w-screen overflow-hidden'
 			id='skills'
 		>
 			<div className='top-0 left-0 absolute bg-zinc-950 w-full h-full overflow-hidden'>
@@ -45,15 +45,11 @@ const Skills = () => {
 						<div className='up-down-animated-shape up-down-animated-shape--decreased'>
 							<BackgroundGeometricShape
 								variant='3'
-								className='opacity-60 w-[420px] h-[420px]'
+								className='w-[420px] h-[420px]'
 							/>
 						</div>
 					</div>
-					<CircleShape
-						className='-right-4 lg:-right-10 -bottom-10 z-20 absolute w-16 lg:w-24 h-16 lg:h-24 up-down-animated-shape up-down-animated-shape--slow'
-						isBlurred
-					/>
-					<SkillsItem skills={SKILLS_LIST} />
+					<SkillsList skills={SKILLS_LIST} />
 				</div>
 			</div>
 		</div>
