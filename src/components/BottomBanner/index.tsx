@@ -125,7 +125,7 @@ const BottomBanner = () => {
 										{item.title === 'Email' ? (
 											<a
 												href={`mailto:${item.value}`}
-												className='rounded-sm outline-none underline decoration-transparent hover:text-white focus-visible:text-white hover:decoration-current focus-visible:decoration-current focus-visible:ring-1 focus-visible:ring-white duration-300'
+												className='rounded-sm outline-none focus-visible:ring-1 focus-visible:ring-white hover:text-white focus-visible:text-white decoration-transparent hover:decoration-current focus-visible:decoration-current underline duration-300'
 											>
 												{item.value}
 											</a>
