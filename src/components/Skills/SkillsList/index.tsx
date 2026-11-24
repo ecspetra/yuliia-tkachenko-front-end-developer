@@ -1,3 +1,5 @@
+import { SKILL_CATEGORIES, Skill } from '@/constants/skillsList'
+import classNames from 'classnames'
 import dynamic from 'next/dynamic'
 import { FC } from 'react'
 
@@ -7,22 +9,25 @@ const BackgroundGeometricShape = dynamic(
 )
 
 type PropsType = {
-	skills: string[]
+	skills: Skill[]
 }
 
-const SkillsItem: FC<PropsType> = ({ skills }) => (
+const SkillsList: FC<PropsType> = ({ skills }) => (
 	<div className='relative mx-auto max-w-[60rem]'>
 		<div className='z-0 relative p-8 sm:p-16 skills-stage'>
 			<ul
-				className='flex flex-wrap justify-center items-start gap-3 sm:gap-6 md:gap-8'
+				className='flex flex-wrap justify-center items-start gap-x-6 gap-y-3 sm:gap-x-10 sm:gap-y-6 md:gap-x-12 md:gap-y-8'
 				aria-label='Technologies and tools'
 			>
-				{skills.map(skill => (
+				{skills.map(({ name, category }) => (
 					<li
-						key={skill}
-						className='bg-background-color/40 font-bold text-lg sm:text-3xl md:text-4xl'
+						key={name}
+						className={classNames(
+							'bg-background-color/40 font-mono font-light text-lg sm:text-3xl md:text-4xl tracking-tight whitespace-nowrap',
+							SKILL_CATEGORIES[category].textClassName
+						)}
 					>
-						{skill}
+						{name}
 					</li>
 				))}
 			</ul>
@@ -38,4 +43,4 @@ const SkillsItem: FC<PropsType> = ({ skills }) => (
 	</div>
 )
 
-export default SkillsItem
+export default SkillsList
