@@ -1,0 +1,6 @@
+{
+	"tailwindCSS.experimental.classRegex": [
+		["[cC]lassName\\s*:\\s*['\"`]([^'\"`]*)['\"`]", "([^\\s]+)"]
+	],
+	"editor.colorDecorators": true
+}
