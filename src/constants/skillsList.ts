@@ -57,3 +57,23 @@ export const SKILLS_LIST: Skill[] = [
 	{ name: 'JIRA', category: 'tools' },
 	{ name: 'Figma', category: 'tools' },
 ]
+
+// Technologies used in projects that are not listed in SKILLS_LIST
+const EXTRA_TECH_CATEGORIES: Record<string, SkillCategory> = {
+	SCSS: 'frontend',
+	'TanStack Query': 'frontend',
+	'Radix UI': 'frontend',
+	'React Scroll Parallax': 'frontend',
+	Zustand: 'frontend',
+	Firebase: 'database',
+}
+
+export const getSkillCategory = (name: string): SkillCategory => {
+	const skill = SKILLS_LIST.find(
+		(item) => item.name.toLowerCase() === name.toLowerCase()
+	)
+	if (skill) return skill.category
+	if (EXTRA_TECH_CATEGORIES[name]) return EXTRA_TECH_CATEGORIES[name]
+	if (/\bAPI\b/.test(name)) return 'backend'
+	return 'frontend'
+}
