@@ -5,7 +5,7 @@ gsap.registerPlugin(ScrollTrigger)
 
 const usePortfolioImagesAnimation = (
 	imageRef: RefObject<HTMLDivElement>,
-	refName: 'bigImage' | 'smallImage' | 'fullPageImage',
+	refName: 'bigImage' | 'fullPageImage',
 	idx?: number
 ) => {
 	useEffect(() => {
@@ -32,21 +32,6 @@ const usePortfolioImagesAnimation = (
 							opacity: 1,
 							y: 0,
 							duration: 1,
-						}
-					)
-					break
-
-				case 'smallImage':
-					timeline.fromTo(
-						image,
-						{
-							opacity: 0,
-							y: 300,
-						},
-						{
-							opacity: 1,
-							y: 0,
-							duration: 2,
 						}
 					)
 					break
