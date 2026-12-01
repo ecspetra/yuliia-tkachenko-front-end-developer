@@ -30,23 +30,15 @@ const Experience = () => (
 			</Title>
 			<Title className='!mb-16 lg:!mb-20 2xl:!mb-40'>Experience</Title>
 		</div>
-		<div className='mb-40'>
+		<div className='mb-32'>
 			{EXPERIENCE_LIST.map((item, idx) => (
-				<ExperienceItem
-					key={idx}
-					experience={item}
-					idx={`0${idx + 1}`}
-				/>
+				<ExperienceItem key={idx} experience={item} />
 			))}
 		</div>
-		<div>
-			<div className='text-center relative z-40'>
-				<Title className='!mb-16 lg:!mb-20 2xl:!mb-40'>
-					Volunteering
-				</Title>
-			</div>
-			<ExperienceItem experience={VOLUNTEER_EXPERIENCE} />
+		<div className='text-center relative z-40'>
+			<Title className='!mb-16 lg:!mb-20 2xl:!mb-40'>Volunteering</Title>
 		</div>
+		<ExperienceItem experience={VOLUNTEER_EXPERIENCE} />
 	</div>
 )
 

@@ -1,16 +1,14 @@
-import Title from '@/app/components/Title'
-import Tag from '@/components/Tag'
-import { faLocationDot } from '@fortawesome/free-solid-svg-icons'
-import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
+import TechStackList from '@/components/Portfolio/TechStackList'
 import dynamic from 'next/dynamic'
 import { FC } from 'react'
+import Title from '@/app/components/Title'
 
 const BackgroundSvgFill = dynamic(
 	() => import('@/app/assets/images/BackgroundSvgFill'),
 	{ ssr: false }
 )
 
-type ExperienceItemType = {
+export type ExperienceItemType = {
 	company: string
 	country: string
 	job: string
@@ -22,7 +20,6 @@ type ExperienceItemType = {
 
 type PropsType = {
 	experience: ExperienceItemType
-	idx?: string
 }
 
 const ExperienceItem: FC<PropsType> = ({
@@ -35,56 +32,44 @@ const ExperienceItem: FC<PropsType> = ({
 		responsibilities,
 		techStack,
 	},
-	idx,
 }) => (
-	<div className='z-40 relative mb-8 2xl:mb-16 last:mb-0 pb-8 2xl:pb-16 last:pb-0 border-zinc-700 border-b last:border-none w-full'>
-		<div className='flex flex-wrap lg:flex-nowrap justify-center lg:justify-between items-start gap-0 lg:gap-16'>
-			<div className='w-full lg:max-w-64'>
-				<Title className='!mb-4'>{company}</Title>
-				<span className='block relative mb-4 w-full h-0.5'>
-					<BackgroundSvgFill borderRadius={0} />
-				</span>
-				<div className='text-base'>
-					<p className='flex justify-start items-center'>
-						<FontAwesomeIcon
-							icon={faLocationDot}
-							className='mr-2 size-5'
-						/>
-						{country}
-					</p>
-					<p className='pl-6 text-zinc-400'>{date}</p>
-				</div>
-			</div>
-			<div className='pt-16 w-full'>
-				<Title variant='h3-large' className='relative mb-8 border-none'>
-					{job}
-					<span className='top-1/2 right-0 -z-10 absolute text-zinc-800 text-7xl -translate-y-1/2'>
-						{idx}
-					</span>
-				</Title>
-				<p className='mb-8'>{description}</p>
-				{responsibilities && (
-					<ul className='mb-8 text-zinc-400 text-base'>
-						{responsibilities.map((item, idx) => (
-							<li
-								key={idx}
-								className='flex justify-start items-start mb-1'
-							>
-								<span className='mr-4'>—</span>
-								{item}
-							</li>
-						))}
-					</ul>
-				)}
-				{techStack && (
-					<p className='flex flex-wrap justify-start items-start'>
-						<span className='mr-4'>Tech stack:</span>
-						{techStack.map((item, idx) => (
-							<Tag key={idx} tag={item} />
-						))}
-					</p>
-				)}
-			</div>
+	<div className='relative z-40 grid grid-cols-1 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] gap-y-8 lg:gap-x-16 py-12 lg:py-16 border-t border-zinc-700'>
+		<div className='lg:sticky lg:top-24 self-start'>
+			<Title variant="h2" className='mb-6 font-semibold text-[clamp(2.5rem,5vw,4rem)] leading-none tracking-[-0.02em] [overflow-wrap:anywhere] [text-wrap:balance]'>
+				{company}
+			</Title>
+			<span className='block relative mb-5 w-16 h-0.5'>
+				<BackgroundSvgFill borderRadius={0} />
+			</span>
+			<span className='block mb-1 font-mono text-[0.9375rem] text-zinc-400 tabular-nums'>
+				{date}
+			</span>
+			<span className='block text-base'>{country}</span>
+		</div>
+		<div>
+			<p className='mt-2 mb-6 font-bold text-global-color-two-scheme-1 text-lg uppercase leading-snug tracking-[0.25em]'>
+				{job}
+			</p>
+			{description && (
+				<p className='mb-8 max-w-[40ch] text-[clamp(1.25rem,1.8vw,1.5rem)] leading-[1.45] [text-wrap:pretty]'>
+					{description}
+				</p>
+			)}
+			{responsibilities && (
+				<ul className='mb-10 max-w-[68ch] text-zinc-400 text-base leading-[1.65]'>
+					{responsibilities.map(item => (
+						<li
+							key={item}
+							className='first:pt-0 py-3 border-zinc-800 first:border-t-0 border-t'
+						>
+							{item}
+						</li>
+					))}
+				</ul>
+			)}
+			{techStack && (
+				<TechStackList text='Tech stack' techStack={techStack} />
+			)}
 		</div>
 	</div>
 )
