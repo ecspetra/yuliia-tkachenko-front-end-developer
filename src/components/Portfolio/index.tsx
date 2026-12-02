@@ -29,7 +29,6 @@ const Portfolio = () => {
 		>
 			<SectionHeading
 				kicker='Portfolio'
-				kickerClassName='flex justify-center'
 				title='A few of my pet projects from Software Developer portfolio'
 				className={HEADING_CLASSNAME}
 				titleClassName={TITLE_SPACING}
@@ -48,7 +47,6 @@ const Portfolio = () => {
 			<div id={SECTION_IDS.designPortfolio}>
 				<SectionHeading
 					kicker='Portfolio'
-					kickerClassName='flex justify-center'
 					title='A few of my pet projects from UI/UX designer portfolio'
 					className={HEADING_CLASSNAME}
 					titleClassName={TITLE_SPACING}

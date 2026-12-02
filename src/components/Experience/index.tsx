@@ -27,7 +27,6 @@ const Experience = () => (
 		/>
 		<SectionHeading
 			kicker='Work'
-			kickerClassName='flex justify-center'
 			title='Experience'
 			titleClassName={HEADING_SPACING}
 		/>
