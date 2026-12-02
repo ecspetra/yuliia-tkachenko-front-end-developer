@@ -2,7 +2,24 @@ import designPortfolioImage1 from '../../public/assets/images/design-portfolio-i
 import designPortfolioImage2 from '../../public/assets/images/design-portfolio-image-2.webp'
 import designPortfolioImage3 from '../../public/assets/images/design-portfolio-image-3.webp'
 
-export const FRONT_END_DEVELOPER_PROJECTS_LIST = [
+export type FrontEndProject = {
+	title: string
+	description: string
+	repositoryLink?: string
+	previewLink?: string
+	techStack: string[]
+	image: string
+	video?: string
+	notes?: string
+}
+
+export type DesignProject = {
+	title: string
+	fullSizeSrc: string
+	thumbnailSrc: string
+}
+
+export const FRONT_END_DEVELOPER_PROJECTS_LIST: FrontEndProject[] = [
 	{
 		title: 'GradedReaders',
 		description:
@@ -79,7 +96,7 @@ export const FRONT_END_DEVELOPER_PROJECTS_LIST = [
 			'PostgreSQL',
 			'Prisma ORM',
 		],
-		image: '/assets/videos/pawsadopt-poster.jpg',
+		image: '/assets/videos/pawsadopt.jpg',
 		video: '/assets/videos/pawsadopt.mp4',
 	},
 	{
@@ -112,16 +129,19 @@ export const FRONT_END_DEVELOPER_PROJECTS_LIST = [
 	},
 ]
 
-export const UI_UX_DESIGNER_PROJECTS_LIST = [
+export const UI_UX_DESIGNER_PROJECTS_LIST: DesignProject[] = [
 	{
+		title: 'Muscle car showcase landing page',
 		fullSizeSrc: designPortfolioImage1.src,
 		thumbnailSrc: '/assets/images/design-portfolio-image-1-small.jpg',
 	},
 	{
+		title: 'Corporate construction company website',
 		fullSizeSrc: designPortfolioImage2.src,
 		thumbnailSrc: '/assets/images/design-portfolio-image-2-small.jpg',
 	},
 	{
+		title: 'SaaS product landing page with pricing',
 		fullSizeSrc: designPortfolioImage3.src,
 		thumbnailSrc: '/assets/images/design-portfolio-image-3-small.jpg',
 	},

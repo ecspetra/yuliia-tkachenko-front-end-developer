@@ -1,26 +1,23 @@
-import { FC, useState } from 'react'
-import classNames from 'classnames'
 import { useColorScheme } from '@/context/ColorSchemeContext'
-import { generateRandomId } from '@/handlers/generateRandomId'
+import { cn } from '@/lib/cn'
+import { FC } from 'react'
 
-interface PropsType {
-	className: string
+type PropsType = {
+	className?: string
 	isBlurred?: boolean
-	color?: string
 }
 
-const CircleShape: FC<PropsType> = ({ className, isBlurred, color }) => {
-	const { colorScheme } = useColorScheme()
-	const [id] = useState(() => generateRandomId('circleShape', 5))
+const CircleShape: FC<PropsType> = ({ className, isBlurred = false }) => {
+	const { getColor } = useColorScheme()
 
 	return (
 		<svg
-			id={id}
+			aria-hidden='true'
+			focusable='false'
 			xmlns='http://www.w3.org/2000/svg'
 			shapeRendering='geometricPrecision'
-			textRendering='geometricPrecision'
 			viewBox='0 0 300 300'
-			className={classNames(
+			className={cn(
 				'rounded-full',
 				isBlurred && 'backdrop-blur-md',
 				className
@@ -30,13 +27,7 @@ const CircleShape: FC<PropsType> = ({ className, isBlurred, color }) => {
 				cx='150'
 				cy='150'
 				r='150'
-				fill={
-					color
-						? color
-						: isBlurred
-							? '#ffffff'
-							: `rgb(var(--${colorScheme[1]}))`
-				}
+				fill={isBlurred ? '#ffffff' : getColor('two')}
 				opacity={isBlurred ? 0.2 : 1}
 			/>
 		</svg>

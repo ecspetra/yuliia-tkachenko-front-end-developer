@@ -1,150 +1,98 @@
 import DotsAnimation from '@/app/assets/animation/DotsAnimation'
+import BackgroundGeometricShape from '@/app/assets/images/BackgroundGeometricShape'
 import BackgroundLinesShape from '@/app/assets/images/BackgroundLinesShape'
+import CircleShape from '@/app/assets/images/CircleShape'
 import LinesShape from '@/app/assets/images/LinesShape'
-import Button from '@/app/components/Button'
+import RadialGradientCircle from '@/app/assets/images/RadialGradientCircle'
+import ResumeButton from '@/app/components/ResumeButton'
+import Section from '@/app/components/Section'
 import Title from '@/app/components/Title'
-import Contacts from '@/components/Contacts'
-import { CONTACTS_LIST } from '@/constants/contactsList'
+import ContactDetails from '@/components/ContactDetails'
+import SocialLinks from '@/components/SocialLinks'
+import { SECTION_IDS } from '@/constants/anchors'
+import { EMAIL_CONTACT, PHONE_CONTACT } from '@/constants/contactsList'
 import useParallax from '@/hooks/useParallax'
-import { faCircleArrowDown } from '@fortawesome/free-solid-svg-icons'
-import dynamic from 'next/dynamic'
 import Image from 'next/image'
 import { useRef } from 'react'
 
-const RadialGradientCircle = dynamic(
-	() => import('@/app/assets/images/RadialGradientCircle'),
-	{ ssr: false }
-)
-
-const BackgroundGeometricShape = dynamic(
-	() => import('@/app/assets/images/BackgroundGeometricShape'),
-	{ ssr: false }
-)
-
-const CircleShape = dynamic(() => import('@/app/assets/images/CircleShape'), {
-	ssr: false,
-})
-
 const BottomBanner = () => {
 	const circleRef = useRef<HTMLDivElement>(null)
-	useParallax(
-		[
-			{
-				shapeRef: circleRef,
-				shiftXValue: -100,
-				shiftYValue: -150,
-			},
-		],
-		'resume'
-	)
+	useParallax(SECTION_IDS.resume, [{ ref: circleRef, x: -100, y: -150 }])
 
 	return (
-		<div
-			className='relative flex justify-center items-center bg-zinc-950 py-20 2xl:py-40 w-screen min-h-screen overflow-hidden'
-			id='resume'
+		<Section
+			id={SECTION_IDS.resume}
+			className='flex min-h-screen items-center justify-center bg-zinc-950 py-20 2xl:py-40'
+			containerClassName='relative z-10 flex h-full flex-wrap items-center justify-center gap-16 lg:flex-nowrap lg:justify-between'
 		>
-			<div className='z-10 relative flex flex-wrap lg:flex-nowrap justify-center lg:justify-between items-center gap-16 mx-auto px-6 h-full container'>
-				<div className='relative mb-8 lg:mb-0 w-full max-w-[70vw] sm:max-w-[45vw] lg:max-w-[55vh] 2xl:max-w-xl h-full aspect-[400/481]'>
-					<BackgroundLinesShape className='top-1/2 left-1/2 absolute opacity-15 w-[100vw] sm:w-[70vw] lg:w-[80vh] 2xl:w-[900px] lg:max-w-[65vw] lg:max-h-[65vw] rotate-180 -scale-x-100 -translate-x-1/2 -translate-y-1/2' />
-					<div className='top-[10%] left-1/2 z-10 absolute w-[80vw] sm:w-[50vw] lg:w-[65vh] 2xl:w-[680px] lg:max-w-[45vw] h-[80vw] sm:h-[50vw] lg:h-[65vh] 2xl:h-[680px] lg:max-h-[45vw] -translate-x-1/2'>
-						<BackgroundGeometricShape
-							variant='5'
-							className='w-full h-full up-down-animated-shape up-down-animated-shape--decreased'
-						/>
-					</div>
-					<RadialGradientCircle
-						color='global-color-one'
-						className='top-[calc(50%+5vw)] lg:top-[80%] left-[calc(50%+5vw)] lg:left-[80%] absolute opacity-30 w-[160vw] sm:w-[100vw] lg:w-[100vh] 2xl:w-[800px] h-[160vw] sm:h-[100vw] lg:h-[100vh] 2xl:h-[800px] -translate-x-1/2 -translate-y-1/2'
+			<div className='relative mb-8 aspect-[400/481] h-full w-full max-w-[70vw] sm:max-w-[45vw] lg:mb-0 lg:max-w-[55vh] 2xl:max-w-xl'>
+				<BackgroundLinesShape className='absolute left-1/2 top-1/2 w-screen -translate-x-1/2 -translate-y-1/2 rotate-180 -scale-x-100 opacity-15 sm:w-[70vw] lg:max-h-[65vw] lg:w-[80vh] lg:max-w-[65vw] 2xl:w-[900px]' />
+				<div className='absolute left-1/2 top-[10%] z-10 h-[80vw] w-[80vw] -translate-x-1/2 sm:h-[50vw] sm:w-[50vw] lg:h-[65vh] lg:max-h-[45vw] lg:w-[65vh] lg:max-w-[45vw] 2xl:h-[680px] 2xl:w-[680px]'>
+					<BackgroundGeometricShape
+						variant='5'
+						className='animate-bob-subtle h-full w-full'
 					/>
-					<RadialGradientCircle
-						color='global-color-two'
-						className='top-1/2 left-1/2 absolute opacity-80 w-[180vw] sm:w-[120vw] lg:w-[120vh] 2xl:w-[1300px] h-[180vw] sm:h-[120vw] lg:h-[120vh] 2xl:h-[1300px] -translate-x-1/2 -translate-y-1/2'
-					/>
-					<RadialGradientCircle
-						color='global-color-three'
-						className='top-[calc(50%-5vw)] lg:top-[20%] left-[calc(50%-5vw)] lg:left-[20%] absolute opacity-50 w-[160vw] sm:w-[100vw] lg:w-[100vh] 2xl:w-[800px] h-[160vw] sm:h-[100vw] lg:h-[100vh] 2xl:h-[800px] -translate-x-1/2 -translate-y-1/2'
-					/>
-					<CircleShape
-						className='-right-[10%] bottom-[50%] z-20 absolute w-16 lg:w-24 h-16 lg:h-24 up-down-animated-shape up-down-animated-shape--slow'
-						isBlurred
-					/>
-					<div
-						ref={circleRef}
-						className='invisible -bottom-4 lg:-bottom-6 left-[15%] lg:left-[10%] z-20 absolute w-8 lg:w-12 h-8 lg:h-12'
-					>
-						<CircleShape className='top-1/2 left-1/2 absolute w-full h-full -translate-x-1/2 -translate-y-1/2' />
-					</div>
-					<LinesShape className='top-[10%] right-0 z-20 absolute w-14 lg:w-24' />
-					<Image
-						className='z-10 relative rounded-xl sm:rounded-3xl'
-						src='/assets/images/bottom-banner-image.webp'
-						alt='Bottom Banner'
-						fill
-						sizes='(min-width: 1536px) 576px, (min-width: 640px) 45vw, 70vw'
-						loading='lazy'
-					/>
-					<DotsAnimation id='dots-animation-3' />
 				</div>
-				<div className='lg:block z-40 relative flex flex-col items-center w-full max-w-md lg:max-w-2xl lg:text-left text-center'>
-					<div className='mb-10 2xl:mb-16'>
-						<div className='lg:block z-10 relative flex flex-col items-center order-2 lg:order-1 w-full max-w-md lg:max-w-xl'>
-							{/* <Title variant='h1'>
-								Yuliia <br />
-								Tkachenko
-							</Title>
-							<Title
-								variant='h2'
-								className='!text-3xl !text-global-color-two-scheme-1'
-							>
-								<TextSVG text='Software Developer' />
-							</Title>
-							<Button icon={faCircleArrowDown}>Download Resume</Button> */}
-							<Title className='!text-5xl 2xl:!text-7xl'>
-								Let’s work together
-							</Title>
-							<p className='mb-10 2xl:mb-14'>
-								Contact me for collaboration
-								<span className='ml-1 text-2xl align-middle'>
-									&#128522;
-								</span>
-							</p>
-							<Button icon={faCircleArrowDown} isDownloadLink>
-								Download Resume
-							</Button>
-						</div>
-					</div>
-					<Contacts variant='icon-v2' isLeftAligned />
-					<div className='flex sm:flex-row flex-col justify-start items-center text-zinc-400 text-base'>
-						{CONTACTS_LIST.map((item, idx) => {
-							if (
-								item.title === 'Email' ||
-								item.title === 'Phone'
-							) {
-								return (
-									<p key={idx}>
-										{item.title === 'Email' ? (
-											<a
-												href={`mailto:${item.value}`}
-												className='rounded-sm outline-none focus-visible:ring-1 focus-visible:ring-white hover:text-white focus-visible:text-white decoration-transparent hover:decoration-current focus-visible:decoration-current underline duration-300'
-											>
-												{item.value}
-											</a>
-										) : (
-											item.value
-										)}
-										{idx !== CONTACTS_LIST.length - 1 && (
-											<span className='hidden sm:inline-block mx-4'>
-												|
-											</span>
-										)}
-									</p>
-								)
-							}
-						})}
-					</div>
+				<RadialGradientCircle
+					color='one'
+					className='absolute left-[calc(50%+5vw)] top-[calc(50%+5vw)] h-[160vw] w-[160vw] -translate-x-1/2 -translate-y-1/2 opacity-30 sm:h-[100vw] sm:w-[100vw] lg:left-[80%] lg:top-[80%] lg:h-[100vh] lg:w-[100vh] 2xl:h-[800px] 2xl:w-[800px]'
+				/>
+				<RadialGradientCircle
+					color='two'
+					className='absolute left-1/2 top-1/2 h-[180vw] w-[180vw] -translate-x-1/2 -translate-y-1/2 opacity-80 sm:h-[120vw] sm:w-[120vw] lg:h-[120vh] lg:w-[120vh] 2xl:h-[1300px] 2xl:w-[1300px]'
+				/>
+				<RadialGradientCircle
+					color='three'
+					className='absolute left-[calc(50%-5vw)] top-[calc(50%-5vw)] h-[160vw] w-[160vw] -translate-x-1/2 -translate-y-1/2 opacity-50 sm:h-[100vw] sm:w-[100vw] lg:left-[20%] lg:top-[20%] lg:h-[100vh] lg:w-[100vh] 2xl:h-[800px] 2xl:w-[800px]'
+				/>
+				<CircleShape
+					isBlurred
+					className='animate-bob-fast absolute -right-[10%] bottom-1/2 z-20 h-16 w-16 lg:h-24 lg:w-24'
+				/>
+				<div
+					ref={circleRef}
+					className='invisible absolute -bottom-4 left-[15%] z-20 h-8 w-8 lg:-bottom-6 lg:left-[10%] lg:h-12 lg:w-12'
+				>
+					<CircleShape className='absolute left-1/2 top-1/2 h-full w-full -translate-x-1/2 -translate-y-1/2' />
 				</div>
+				<LinesShape className='absolute right-0 top-[10%] z-20 w-14 lg:w-24' />
+				<Image
+					className='relative z-10 rounded-xl sm:rounded-3xl'
+					src='/assets/images/bottom-banner-image.webp'
+					alt='Yuliia Tkachenko outdoors'
+					fill
+					sizes='(min-width: 1536px) 576px, (min-width: 640px) 45vw, 70vw'
+				/>
+				<DotsAnimation />
 			</div>
-		</div>
+			<div className='relative z-40 flex w-full max-w-md flex-col items-center text-center lg:block lg:max-w-2xl lg:text-left'>
+				<div className='mb-10 2xl:mb-16'>
+					<div className='relative z-10 order-2 flex w-full max-w-md flex-col items-center lg:order-1 lg:block lg:max-w-xl'>
+						<Title className='text-5xl sm:text-5xl 2xl:!text-7xl'>
+							Let’s work together
+						</Title>
+						<p className='mb-10 2xl:mb-14'>
+							Contact me for collaboration
+							<span
+								aria-hidden='true'
+								className='ml-1 align-middle text-2xl'
+							>
+								&#128522;
+							</span>
+						</p>
+						<ResumeButton />
+					</div>
+				</div>
+				<SocialLinks
+					variant='icon-light'
+					className='mb-4 gap-2 lg:justify-start 2xl:mb-8'
+				/>
+				<ContactDetails
+					contacts={[PHONE_CONTACT, EMAIL_CONTACT]}
+					variant='inline'
+				/>
+			</div>
+		</Section>
 	)
 }
 

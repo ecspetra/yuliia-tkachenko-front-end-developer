@@ -1,14 +1,15 @@
 import { FC } from 'react'
 
-interface PropsType {
-	className: string
+type PropsType = {
+	className?: string
 }
 
 const SpinningCircleShape: FC<PropsType> = ({ className }) => (
 	<svg
+		aria-hidden='true'
+		focusable='false'
 		xmlns='http://www.w3.org/2000/svg'
 		shapeRendering='geometricPrecision'
-		textRendering='geometricPrecision'
 		viewBox='0 0 160 160'
 		className={className}
 	>
@@ -33,4 +34,5 @@ const SpinningCircleShape: FC<PropsType> = ({ className }) => (
 		</g>
 	</svg>
 )
+
 export default SpinningCircleShape

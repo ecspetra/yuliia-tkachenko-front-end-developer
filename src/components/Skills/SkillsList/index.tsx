@@ -1,14 +1,8 @@
+import BackgroundGeometricShape from '@/app/assets/images/BackgroundGeometricShape'
 import { SKILL_CATEGORIES, Skill } from '@/constants/skillsList'
-import classNames from 'classnames'
-import dynamic from 'next/dynamic'
+import { cn } from '@/lib/cn'
 import { CSSProperties, FC } from 'react'
 
-const BackgroundGeometricShape = dynamic(
-	() => import('@/app/assets/images/BackgroundGeometricShape'),
-	{ ssr: false }
-)
-
-// Deterministic pseudo-random (same on server and client — no hydration mismatch)
 const seededRandom = (seed: number) => {
 	let t = (seed + 0x6d2b79f5) | 0
 	t = Math.imul(t ^ (t >>> 15), t | 1)
@@ -34,23 +28,40 @@ const getFloatStyle = (index: number): CSSProperties => {
 	} as CSSProperties
 }
 
+const CUT_CORNER =
+	'[clip-path:polygon(var(--cut)_0,100%_0,100%_100%,0_100%,0_var(--cut))]'
+
 type PropsType = {
 	skills: Skill[]
 }
 
 const SkillsList: FC<PropsType> = ({ skills }) => (
 	<div className='relative mx-auto max-w-[60rem]'>
-		<div className='z-0 relative p-8 sm:p-16 skills-stage'>
+		<div className='relative z-0 p-8 [--cut:56px] sm:p-16'>
+			<div
+				aria-hidden='true'
+				className={cn(
+					'absolute inset-0 -z-10 bg-white/10 backdrop-blur-[24px] backdrop-saturate-[1.4]',
+					CUT_CORNER
+				)}
+			/>
+			<div
+				aria-hidden='true'
+				className={cn(
+					'absolute inset-px -z-10 bg-zinc-950/60 [--cut:calc(56px-0.586px)]',
+					CUT_CORNER
+				)}
+			/>
 			<ul
-				className='flex flex-wrap justify-center items-start gap-x-6 gap-y-3 sm:gap-x-10 sm:gap-y-6 md:gap-x-12 md:gap-y-8'
+				className='flex flex-wrap items-start justify-center gap-x-6 gap-y-3 sm:gap-x-10 sm:gap-y-6 md:gap-x-12 md:gap-y-8'
 				aria-label='Technologies and tools'
 			>
 				{skills.map(({ name, category }, index) => (
 					<li
 						key={name}
 						style={getFloatStyle(index)}
-						className={classNames(
-							'skill-float bg-background-color/40 font-mono font-light text-lg sm:text-3xl md:text-4xl tracking-tight whitespace-nowrap',
+						className={cn(
+							'animate-skill-float whitespace-nowrap motion-reduce:animate-none bg-background-color/40 font-mono text-lg font-light tracking-tight will-change-transform sm:text-3xl md:text-4xl',
 							SKILL_CATEGORIES[category].textClassName
 						)}
 					>
@@ -59,11 +70,11 @@ const SkillsList: FC<PropsType> = ({ skills }) => (
 				))}
 			</ul>
 		</div>
-		<div className='hidden sm:block -right-8 sm:-right-16 -bottom-14 sm:-bottom-20 z-20 absolute w-20 sm:w-36 lg:w-44 h-20 sm:h-36 lg:h-44'>
-			<div className='up-down-animated-shape up-down-animated-shape--slow'>
+		<div className='absolute -bottom-14 -right-8 z-20 hidden h-20 w-20 sm:-bottom-20 sm:-right-16 sm:block sm:h-36 sm:w-36 lg:h-44 lg:w-44'>
+			<div className='animate-bob-fast'>
 				<BackgroundGeometricShape
 					variant='4'
-					className='w-full h-full'
+					className='h-full w-full'
 				/>
 			</div>
 		</div>

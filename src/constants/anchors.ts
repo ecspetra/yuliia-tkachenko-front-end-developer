@@ -1,12 +1,21 @@
-export enum NavigationLinks {
-	Summary = '#summary',
-	Skills = '#skills',
-	Experience = '#experience',
-	Education = '#education',
-	Portfolio = '#portfolio',
-	Resume = '#resume',
-}
+export const SECTION_IDS = {
+	top: 'top-banner',
+	summary: 'summary',
+	skills: 'skills',
+	experience: 'experience',
+	education: 'education',
+	portfolio: 'portfolio',
+	designPortfolio: 'portfolio-designer',
+	resume: 'resume',
+} as const
 
-export const LINK_TO_TOP = '#top-banner'
+export type NavLink = { label: string; id: string }
 
-export const HEADER_ANCHORS = Object.entries(NavigationLinks)
+export const NAV_LINKS: NavLink[] = [
+	{ label: 'Summary', id: SECTION_IDS.summary },
+	{ label: 'Skills', id: SECTION_IDS.skills },
+	{ label: 'Experience', id: SECTION_IDS.experience },
+	{ label: 'Education', id: SECTION_IDS.education },
+	{ label: 'Portfolio', id: SECTION_IDS.portfolio },
+	{ label: 'Resume', id: SECTION_IDS.resume },
+]

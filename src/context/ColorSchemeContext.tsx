@@ -1,49 +1,63 @@
 import {
+	COLOR_ROLES,
+	COLOR_SCHEME,
+	COLOR_SCHEME_INTERVAL_MS,
+	ColorRole,
+	toRgbVar,
+} from '@/constants/colorScheme'
+import {
 	FC,
-	createContext,
-	useContext,
 	ReactNode,
-	useState,
+	createContext,
+	useCallback,
+	useContext,
 	useEffect,
+	useMemo,
+	useState,
 } from 'react'
-import { getNextColorFromColorScheme } from '@/handlers/getNextColorFromColorScheme'
-import { ColorSchemeType, COLOR_SCHEME } from '@/constants/colorScheme'
 
-interface ColorContextProps {
-	children: ReactNode
+type ColorSchemeContextValue = {
+	getColor: (role: ColorRole) => string
 }
 
-interface ColorContextValue {
-	colorScheme: ColorSchemeType[]
-}
+const ColorSchemeContext = createContext<ColorSchemeContextValue | null>(null)
 
-const ColorContext = createContext<ColorContextValue | undefined>(undefined)
-
-export const ColorSchemeProvider: FC<ColorContextProps> = ({ children }) => {
-	const [colorScheme, setColorScheme] = useState(COLOR_SCHEME[0])
+export const ColorSchemeProvider: FC<{ children: ReactNode }> = ({
+	children,
+}) => {
+	const [schemeIdx, setSchemeIdx] = useState(0)
 
 	useEffect(() => {
-		const intervalId = setInterval(() => {
-			setColorScheme(prevColorScheme =>
-				prevColorScheme.map(color => getNextColorFromColorScheme(color))
-			)
-		}, 12000)
+		const intervalId = window.setInterval(
+			() => setSchemeIdx(prev => (prev + 1) % COLOR_SCHEME.length),
+			COLOR_SCHEME_INTERVAL_MS
+		)
 
-		return () => clearInterval(intervalId)
+		return () => window.clearInterval(intervalId)
 	}, [])
 
+	const getColor = useCallback(
+		(role: ColorRole) =>
+			toRgbVar(COLOR_SCHEME[schemeIdx][COLOR_ROLES.indexOf(role)]),
+		[schemeIdx]
+	)
+
+	const value = useMemo(() => ({ getColor }), [getColor])
+
 	return (
-		<ColorContext.Provider value={{ colorScheme }}>
+		<ColorSchemeContext.Provider value={value}>
 			{children}
-		</ColorContext.Provider>
+		</ColorSchemeContext.Provider>
 	)
 }
 
 export const useColorScheme = () => {
-	const context = useContext(ColorContext)
+	const context = useContext(ColorSchemeContext)
 
 	if (!context) {
-		throw new Error('useColor must be used within a ColorProvider')
+		throw new Error(
+			'useColorScheme must be used within a ColorSchemeProvider'
+		)
 	}
 
 	return context

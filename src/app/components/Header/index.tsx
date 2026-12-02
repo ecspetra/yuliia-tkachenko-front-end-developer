@@ -1,93 +1,82 @@
-import { FC } from 'react'
-import classNames from 'classnames'
-import Title from '@/app/components/Title'
-import { HEADER_ANCHORS, LINK_TO_TOP } from '@/constants/anchors'
-import useHeaderAnimation from '@/hooks/useHeaderAnimation'
-import CloseButton from '@/app/components/Button/CloseButton'
-import useToggleHeaderMenu from '@/hooks/useToggleHeaderMenu'
-import dynamic from 'next/dynamic'
+import BackgroundSvgFill from '@/app/assets/images/BackgroundSvgFill'
+import MenuToggleButton from '@/app/components/MenuToggleButton'
+import { NAV_LINKS, SECTION_IDS } from '@/constants/anchors'
+import useActiveSection from '@/hooks/useActiveSection'
+import useMobileMenu from '@/hooks/useMobileMenu'
+import { cn } from '@/lib/cn'
 
-const BackgroundSvgFill = dynamic(
-	() => import('@/app/assets/images/BackgroundSvgFill'),
-	{ ssr: false }
-)
+const MENU_ID = 'header-menu'
+const SECTION_ID_LIST = NAV_LINKS.map(({ id }) => id)
 
-type PropsType = {
-	className: string
-}
-
-const Header: FC<PropsType> = ({ className }) => {
-	const { activeAnchor, isScrolled } = useHeaderAnimation()
-	const { isMenuHidden, toggleIsMenuHidden } = useToggleHeaderMenu()
-
-	const linkClassNames = (anchor: string) =>
-		classNames(
-			'relative w-full duration-300 hover:text-white px-6 py-4 md:px-4 md:py-2 xl:py-4 group',
-			{
-				'text-white':
-					anchor.toLowerCase() === activeAnchor && isScrolled,
-			}
-		)
-
-	const linkBorderClassNames = (anchor: string) =>
-		classNames(
-			'duration-300 w-0 h-0.5 absolute bottom-0 left-6 md:left-1/2 md:-translate-x-1/2 group-hover:w-full',
-			{
-				'!w-full md:!w-4':
-					anchor.toLowerCase() === activeAnchor && isScrolled,
-			}
-		)
+const Header = () => {
+	const { activeId } = useActiveSection(SECTION_ID_LIST)
+	const { isOpen, toggle, close } = useMobileMenu()
 
 	return (
-		<header
-			className={classNames(
-				'w-full bg-zinc-900/85 backdrop-blur-lg border-b border-zinc-700 min-h-12 fixed top-0 z-50',
-				className
-			)}
-		>
-			<div className='container px-6 py-2 xl:py-4 mx-auto flex justify-between items-end'>
+		<header className='fixed top-0 z-50 min-h-12 w-full border-b border-zinc-700 bg-zinc-900/85 backdrop-blur-lg'>
+			<div className='container mx-auto flex items-end justify-between px-6 py-2 xl:py-4'>
 				<a
-					href={LINK_TO_TOP}
-					className='duration-300 pr-4 pb-4 -mb-4 group'
+					href={`#${SECTION_IDS.top}`}
+					className='group -mb-4 pb-4 pr-4 duration-300'
 				>
-					<Title
-						variant='h3-large'
-						className='border-none relative !text-xs xl:!text-sm pl-4'
-					>
-						<span className='w-[2px] h-10 xl:h-14 absolute bottom-0 left-0 duration-300 group-hover:-bottom-5'>
-							<BackgroundSvgFill borderRadius={0} />
+					<span className='relative block pl-4 !text-xs font-bold uppercase !leading-tight tracking-[4px] xl:!text-sm'>
+						<span className='absolute bottom-0 left-0 h-10 w-0.5 duration-300 group-hover:-bottom-5 xl:h-14'>
+							<BackgroundSvgFill />
 						</span>
 						Yuliia
 						<br />
 						Tkachenko
-					</Title>
+					</span>
 				</a>
-				<nav className='relative'>
-					<CloseButton
-						isMenuHidden={isMenuHidden}
-						toggleIsMenuHidden={toggleIsMenuHidden}
+				<nav aria-label='Main' className='relative'>
+					<MenuToggleButton
+						isOpen={isOpen}
+						onClick={toggle}
+						controlsId={MENU_ID}
+						className='md:hidden'
 					/>
 					<ul
-						id='header-menu'
-						className='hidden-menu duration-1000 h-screen pt-16 md:!w-auto md:h-auto fixed top-0 md:static bg-zinc-950 flex flex-col md:flex-row justify-start md:justify-end items-start md:items-center text-zinc-400 md:p-0 md:bg-transparent'
+						id={MENU_ID}
+						className={cn(
+							'fixed top-0 flex h-screen flex-col items-start justify-start bg-zinc-950 pt-16 text-zinc-400 [transition:width_2s,left_1s,visibility_1s]',
+							'md:static md:h-auto md:!w-auto md:flex-row md:items-center md:justify-end md:bg-transparent md:p-0',
+							isOpen
+								? 'visible left-0 w-screen'
+								: 'invisible left-full w-[20vw] md:visible'
+						)}
 					>
-						{HEADER_ANCHORS.map(([key, value]) => (
-							<li
-								key={key}
-								className='w-full flex mb-0 md:-mb-2 xl:-mb-4'
-							>
-								<a
-									href={value}
-									className={linkClassNames(key)}
-									onClick={toggleIsMenuHidden}
+						{NAV_LINKS.map(({ label, id }) => {
+							const isActive = id === activeId
+
+							return (
+								<li
+									key={id}
+									className='flex w-full md:-mb-2 xl:-mb-4'
 								>
-									<span className={linkBorderClassNames(key)}>
-										<BackgroundSvgFill borderRadius={0} />
-									</span>
-									{key}
-								</a>
-							</li>
-						))}
+									<a
+										href={`#${id}`}
+										onClick={close}
+										aria-current={
+											isActive ? 'location' : undefined
+										}
+										className={cn(
+											'group relative w-full px-6 py-4 duration-300 hover:text-white md:px-4 md:py-2 xl:py-4',
+											isActive && 'text-white'
+										)}
+									>
+										<span
+											className={cn(
+												'absolute bottom-0 left-6 h-0.5 w-0 duration-300 group-hover:w-full md:left-1/2 md:-translate-x-1/2',
+												isActive && '!w-full md:!w-4'
+											)}
+										>
+											<BackgroundSvgFill />
+										</span>
+										{label}
+									</a>
+								</li>
+							)
+						})}
 					</ul>
 				</nav>
 			</div>

@@ -1,25 +1,10 @@
-import TechStackList from '@/components/Portfolio/TechStackList'
-import dynamic from 'next/dynamic'
+import BackgroundSvgFill from '@/app/assets/images/BackgroundSvgFill'
+import TechStackList from '@/components/TechStackList'
+import { Experience } from '@/constants/experienceList'
 import { FC } from 'react'
-import Title from '@/app/components/Title'
-
-const BackgroundSvgFill = dynamic(
-	() => import('@/app/assets/images/BackgroundSvgFill'),
-	{ ssr: false }
-)
-
-export type ExperienceItemType = {
-	company: string
-	country: string
-	job: string
-	date: string
-	description?: string
-	responsibilities?: string[]
-	techStack?: string[]
-}
 
 type PropsType = {
-	experience: ExperienceItemType
+	experience: Experience
 }
 
 const ExperienceItem: FC<PropsType> = ({
@@ -33,21 +18,21 @@ const ExperienceItem: FC<PropsType> = ({
 		techStack,
 	},
 }) => (
-	<div className='relative z-40 grid grid-cols-1 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] gap-y-8 lg:gap-x-16 py-12 lg:py-16 border-t border-zinc-700'>
-		<div className='lg:sticky lg:top-24 self-start'>
-			<Title variant="h2" className='mb-6 font-semibold text-[clamp(2.5rem,5vw,4rem)] leading-none tracking-[-0.02em] [overflow-wrap:anywhere] [text-wrap:balance]'>
+	<article className='relative z-40 grid grid-cols-1 gap-y-8 border-t border-zinc-700 py-12 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-x-16 lg:py-16'>
+		<div className='self-start lg:sticky lg:top-24'>
+			<h3 className='mb-8 text-[clamp(2.5rem,5vw,4rem)] font-semibold !leading-tight tracking-[-0.02em] [overflow-wrap:anywhere] [text-wrap:balance] sm:text-4xl 2xl:mb-12 2xl:text-5xl'>
 				{company}
-			</Title>
-			<span className='block relative mb-5 w-16 h-0.5'>
-				<BackgroundSvgFill borderRadius={0} />
+			</h3>
+			<span className='relative mb-5 block h-0.5 w-16'>
+				<BackgroundSvgFill />
 			</span>
-			<span className='block mb-1 font-mono text-[0.9375rem] text-zinc-400 tabular-nums'>
+			<p className='mb-1 font-mono text-[0.9375rem] tabular-nums text-zinc-400'>
 				{date}
-			</span>
-			<span className='block text-base'>{country}</span>
+			</p>
+			<p className='text-base'>{country}</p>
 		</div>
 		<div>
-			<p className='mt-2 mb-6 font-bold text-global-color-two-scheme-1 text-lg uppercase leading-snug tracking-[0.25em]'>
+			<p className='mb-6 mt-2 text-lg font-bold uppercase leading-snug tracking-[0.25em] text-global-color-two-scheme-1'>
 				{job}
 			</p>
 			{description && (
@@ -56,11 +41,11 @@ const ExperienceItem: FC<PropsType> = ({
 				</p>
 			)}
 			{responsibilities && (
-				<ul className='mb-10 max-w-[68ch] text-zinc-400 text-base leading-[1.65]'>
+				<ul className='mb-10 max-w-[68ch] text-base leading-[1.65] text-zinc-400'>
 					{responsibilities.map(item => (
 						<li
 							key={item}
-							className='first:pt-0 py-3 border-zinc-800 first:border-t-0 border-t'
+							className='border-t border-zinc-800 py-3 first:border-t-0 first:pt-0'
 						>
 							{item}
 						</li>
@@ -68,10 +53,10 @@ const ExperienceItem: FC<PropsType> = ({
 				</ul>
 			)}
 			{techStack && (
-				<TechStackList text='Tech stack' techStack={techStack} />
+				<TechStackList label='Tech stack' techStack={techStack} />
 			)}
 		</div>
-	</div>
+	</article>
 )
 
 export default ExperienceItem

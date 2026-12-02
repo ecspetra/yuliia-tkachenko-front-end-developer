@@ -1,28 +1,13 @@
-export const COLOR_SCHEME = [
-	[
-		'global-color-one-scheme-1',
-		'global-color-two-scheme-1',
-		'global-color-three-scheme-1',
-		'global-color-four-scheme-1',
-	],
-	[
-		'global-color-one-scheme-2',
-		'global-color-two-scheme-2',
-		'global-color-three-scheme-2',
-		'global-color-four-scheme-2',
-	],
-	[
-		'global-color-one-scheme-3',
-		'global-color-two-scheme-3',
-		'global-color-three-scheme-3',
-		'global-color-four-scheme-3',
-	],
-	[
-		'global-color-one-scheme-4',
-		'global-color-two-scheme-4',
-		'global-color-three-scheme-4',
-		'global-color-four-scheme-4',
-	],
-]
+export const COLOR_ROLES = ['one', 'two', 'three', 'four'] as const
 
-export type ColorSchemeType = (typeof COLOR_SCHEME)[number][number]
+export type ColorRole = (typeof COLOR_ROLES)[number]
+
+const SCHEME_COUNT = 4
+
+export const COLOR_SCHEME = Array.from({ length: SCHEME_COUNT }, (_, idx) =>
+	COLOR_ROLES.map(role => `global-color-${role}-scheme-${idx + 1}`)
+)
+
+export const COLOR_SCHEME_INTERVAL_MS = 12000
+
+export const toRgbVar = (token: string) => `rgb(var(--${token}))`
