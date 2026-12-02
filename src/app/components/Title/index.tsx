@@ -1,6 +1,6 @@
-import TextSVG from '@/app/components/TextSVG'
+import { useColorScheme } from '@/context/ColorSchemeContext'
 import { cn } from '@/lib/cn'
-import { ElementType, ReactNode, forwardRef } from 'react'
+import { ElementType, FC, ReactNode, forwardRef } from 'react'
 
 const VARIANTS = {
 	display: {
@@ -15,7 +15,7 @@ const VARIANTS = {
 	kicker: {
 		tag: 'p',
 		className:
-			'mb-4 text-base font-bold uppercase !leading-tight tracking-[4px] text-global-color-two-scheme-1',
+			'mb-4 text-base font-bold uppercase !leading-tight tracking-[4px]',
 	},
 	subtitle: {
 		tag: 'h3',
@@ -29,10 +29,22 @@ export type TitleVariant = keyof typeof VARIANTS
 type PropsType = {
 	className?: string
 	as?: ElementType
-} & (
-	| { variant: 'kicker'; children: string }
-	| { variant?: Exclude<TitleVariant, 'kicker'>; children: ReactNode }
-)
+	variant?: TitleVariant
+	children: ReactNode
+}
+
+const SchemeColorText: FC<{ children: ReactNode }> = ({ children }) => {
+	const { getColor } = useColorScheme()
+
+	return (
+		<span
+			className='transition-colors duration-[4s] ease-in-out'
+			style={{ color: getColor('two') }}
+		>
+			{children}
+		</span>
+	)
+}
 
 const Title = forwardRef<HTMLHeadingElement, PropsType>(
 	({ variant = 'section', as, className, children }, ref) => {
@@ -42,7 +54,7 @@ const Title = forwardRef<HTMLHeadingElement, PropsType>(
 		return (
 			<Component ref={ref} className={cn(variantClassName, className)}>
 				{variant === 'kicker' ? (
-					<TextSVG text={children as string} />
+					<SchemeColorText>{children}</SchemeColorText>
 				) : (
 					children
 				)}
