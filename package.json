@@ -29,7 +29,8 @@
     "react-dom": "^18",
     "react-intersection-observer": "^9.8.1",
     "sharp": "^0.33.2",
-    "split-type": "^0.3.4"
+    "split-type": "^0.3.4",
+    "tailwind-merge": "^2.6.2"
   },
   "devDependencies": {
     "@types/node": "^20",

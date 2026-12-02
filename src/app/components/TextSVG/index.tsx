@@ -5,66 +5,63 @@ type PropsType = {
 	text: string
 }
 
+const RESIZE_DEBOUNCE_MS = 300
+
 const TextSVG: FC<PropsType> = ({ text }) => {
-	const { colorScheme } = useColorScheme()
-	const textRef = useRef<SVGTextElement | null>(null)
-	const [svgSize, setSvgSize] = useState({ width: 0, height: 0 })
+	const { getColor } = useColorScheme()
+	const textRef = useRef<SVGTextElement>(null)
+	const [size, setSize] = useState({ width: 0, height: 0 })
 
 	useEffect(() => {
-		const updateSvgSize = () => {
-			if (textRef.current) {
-				const bbox = textRef.current.getBBox()
-				setSvgSize({
-					width: bbox.width,
-					height: bbox.height,
-				})
-			}
-		}
-
-		updateSvgSize()
-
 		let isActive = true
-		document.fonts?.ready.then(() => {
-			if (isActive) {
-				updateSvgSize()
+		let timeoutId: number | undefined
+
+		const measure = () => {
+			if (isActive && textRef.current) {
+				const { width, height } = textRef.current.getBBox()
+				setSize({ width, height })
 			}
-		})
-
-		let resizeTimeoutId: number | undefined
-
-		const debouncedUpdateSvgSize = () => {
-			window.clearTimeout(resizeTimeoutId)
-			resizeTimeoutId = window.setTimeout(updateSvgSize, 300)
 		}
 
-		window.addEventListener('resize', debouncedUpdateSvgSize)
+		const handleResize = () => {
+			window.clearTimeout(timeoutId)
+			timeoutId = window.setTimeout(measure, RESIZE_DEBOUNCE_MS)
+		}
+
+		measure()
+		document.fonts?.ready.then(measure)
+		window.addEventListener('resize', handleResize)
 
 		return () => {
 			isActive = false
-			window.clearTimeout(resizeTimeoutId)
-			window.removeEventListener('resize', debouncedUpdateSvgSize)
+			window.clearTimeout(timeoutId)
+			window.removeEventListener('resize', handleResize)
 		}
 	}, [text])
 
 	return (
-		<svg
-			xmlns='http://www.w3.org/2000/svg'
-			className='inline-block h-full'
-			width={svgSize.width}
-			height={svgSize.height}
-		>
-			<text
-				ref={textRef}
-				x='50%'
-				y='55%'
-				dominantBaseline='middle'
-				textAnchor='middle'
-				fill={`rgb(var(--${colorScheme[1]}))`}
-				lengthAdjust='spacingAndGlyphs'
+		<>
+			<span className='sr-only'>{text}</span>
+			<svg
+				aria-hidden='true'
+				focusable='false'
+				xmlns='http://www.w3.org/2000/svg'
+				className='inline-block h-full'
+				width={size.width}
+				height={size.height}
 			>
-				{text}
-			</text>
-		</svg>
+				<text
+					ref={textRef}
+					x='50%'
+					y='55%'
+					dominantBaseline='middle'
+					textAnchor='middle'
+					fill={getColor('two')}
+				>
+					{text}
+				</text>
+			</svg>
+		</>
 	)
 }
 

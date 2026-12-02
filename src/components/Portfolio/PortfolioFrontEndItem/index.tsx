@@ -1,40 +1,28 @@
+import CircleShape from '@/app/assets/images/CircleShape'
+import RadialGradientCircle from '@/app/assets/images/RadialGradientCircle'
 import Button from '@/app/components/Button'
 import Title from '@/app/components/Title'
 import LazyVideo from '@/components/Portfolio/LazyVideo'
-import TechStackList from '@/components/Portfolio/TechStackList'
+import TechStackList from '@/components/TechStackList'
+import { SECTION_IDS } from '@/constants/anchors'
+import { EXTERNAL_LINK_PROPS } from '@/constants/links'
+import { FrontEndProject } from '@/constants/projectsList'
 import useParallax from '@/hooks/useParallax'
-import usePortfolioImagesAnimation from '@/hooks/usePortfolioImagesAnimation'
+import useScrollReveal from '@/hooks/useScrollReveal'
+import { cn } from '@/lib/cn'
 import { faGithub } from '@fortawesome/free-brands-svg-icons'
 import { faSquareArrowUpRight } from '@fortawesome/free-solid-svg-icons'
-import dynamic from 'next/dynamic'
 import Image from 'next/image'
 import { FC, useRef } from 'react'
 
-const RadialGradientCircle = dynamic(
-	() => import('@/app/assets/images/RadialGradientCircle'),
-	{ ssr: false }
-)
-
-const CircleShape = dynamic(() => import('@/app/assets/images/CircleShape'), {
-	ssr: false,
-})
-
-type PortfolioFrontEndItemType = {
-	title: string
-	description: string
-	repositoryLink?: string
-	previewLink?: string
-	techStack: string[]
-	image: string
-	video?: string
-	notes?: string
-}
-
 type PropsType = {
-	project: PortfolioFrontEndItemType
-	isEven: boolean
-	idx: number
+	project: FrontEndProject
+	isReversed: boolean
+	hasSecondaryGlow?: boolean
+	hasFloatingCircle?: boolean
 }
+
+const MEDIA_RADIUS = 'rounded-xl sm:rounded-3xl'
 
 const PortfolioFrontEndItem: FC<PropsType> = ({
 	project: {
@@ -47,100 +35,101 @@ const PortfolioFrontEndItem: FC<PropsType> = ({
 		video,
 		notes,
 	},
-	isEven,
-	idx,
+	isReversed,
+	hasSecondaryGlow = false,
+	hasFloatingCircle = false,
 }) => {
-	const bigImageRef = useRef<HTMLDivElement>(null)
+	const mediaRef = useRef<HTMLDivElement>(null)
 	const circleRef = useRef<HTMLDivElement>(null)
-	usePortfolioImagesAnimation(bigImageRef, 'bigImage')
-	const isShowLargeRadialGradientCircle = idx !== 2
-	const isShowCircleShape = idx === 1
-	useParallax(
-		[{ shapeRef: circleRef, shiftXValue: 100, shiftYValue: 250 }],
-		'portfolio'
-	)
+	useScrollReveal(mediaRef)
+	useParallax(SECTION_IDS.portfolio, [{ ref: circleRef, x: 100, y: 250 }])
 
 	return (
-		<div className='flex flex-wrap lg:flex-nowrap justify-center lg:justify-between items-start gap-16 mb-14 lg:mb-40 last:mb-0'>
+		<article className='mb-14 flex flex-wrap items-start justify-center gap-16 last:mb-0 lg:mb-40 lg:flex-nowrap lg:justify-between'>
 			<div
-				className={`w-full sm:max-w-[80%] lg:max-w-[65%] relative ${
-					isEven ? 'lg:order-last' : 'lg:order-first'
-				}`}
+				className={cn(
+					'relative w-full sm:max-w-[80%] lg:max-w-[65%]',
+					isReversed ? 'lg:order-last' : 'lg:order-first'
+				)}
 			>
 				<RadialGradientCircle
-					color={isEven ? 'global-color-two' : 'global-color-three'}
-					className='top-[40%] left-[25%] absolute opacity-30 w-[180vw] sm:w-[120vw] lg:w-[120vh] 2xl:w-[1300px] h-[180vw] sm:h-[120vw] lg:h-[120vh] 2xl:h-[1300px] -translate-x-1/2 -translate-y-1/2'
+					color={isReversed ? 'two' : 'three'}
+					className='absolute left-[25%] top-[40%] h-[180vw] w-[180vw] -translate-x-1/2 -translate-y-1/2 opacity-30 sm:h-[120vw] sm:w-[120vw] lg:h-[120vh] lg:w-[120vh] 2xl:h-[1300px] 2xl:w-[1300px]'
 				/>
-				{isShowLargeRadialGradientCircle && (
+				{hasSecondaryGlow && (
 					<RadialGradientCircle
-						color={isEven ? 'global-color-one' : 'global-color-two'}
-						className='top-[80%] left-[80%] absolute opacity-30 w-[160vw] sm:w-[100vw] lg:w-[100vh] 2xl:w-[800px] h-[160vw] sm:h-[100vw] lg:h-[100vh] 2xl:h-[800px] -translate-x-1/2 -translate-y-1/2'
+						color={isReversed ? 'one' : 'two'}
+						className='absolute left-[80%] top-[80%] h-[160vw] w-[160vw] -translate-x-1/2 -translate-y-1/2 opacity-30 sm:h-[100vw] sm:w-[100vw] lg:h-[100vh] lg:w-[100vh] 2xl:h-[800px] 2xl:w-[800px]'
 					/>
 				)}
-				{isShowCircleShape && (
+				{hasFloatingCircle && (
 					<div
 						ref={circleRef}
-						className='invisible top-[20%] -left-[5%] lg:-left-[15%] z-20 absolute w-12 h-12'
+						className='invisible absolute -left-[5%] top-[20%] z-20 h-12 w-12 lg:-left-[15%]'
 					>
-						<CircleShape className='top-1/2 left-1/2 absolute -translate-x-1/2 -translate-y-1/2' />
+						<CircleShape className='absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2' />
 					</div>
 				)}
 				<div
-					ref={bigImageRef}
-					className='z-10 relative bg-zinc-800 rounded-xl sm:rounded-3xl w-full h-full aspect-[2940/1668]'
+					ref={mediaRef}
+					className={cn(
+						'relative z-10 aspect-[2940/1668] h-full w-full bg-zinc-800',
+						MEDIA_RADIUS
+					)}
 				>
 					{video ? (
 						<LazyVideo
 							src={video}
 							poster={image}
 							label={`${title} demo`}
-							className='rounded-xl sm:rounded-3xl w-full h-full object-cover'
+							className={cn(
+								'h-full w-full object-cover',
+								MEDIA_RADIUS
+							)}
 						/>
 					) : (
 						<a
 							href={image}
-							target='_blank'
-							rel='noopener noreferrer'
-							className='block w-full h-full'
+							{...EXTERNAL_LINK_PROPS}
+							className='block h-full w-full'
 						>
 							<Image
-								className='rounded-xl sm:rounded-3xl w-full h-full object-cover mix-blend-luminosity'
+								className={cn(
+									'h-full w-full object-cover mix-blend-luminosity',
+									MEDIA_RADIUS
+								)}
 								src={image}
-								alt='portfolio-project'
+								alt={`${title} screenshot`}
 								fill
 								sizes='(min-width: 1024px) 50vw, 80vw'
-								loading='lazy'
 							/>
 						</a>
 					)}
 				</div>
 			</div>
 			<div
-				className={`w-full relative z-40 lg:max-w-[35%] text-center lg:text-left ${
-					isEven ? 'lg:order-first' : 'lg:order-last'
-				}`}
+				className={cn(
+					'relative z-40 w-full text-center lg:max-w-[35%] lg:text-left',
+					isReversed ? 'lg:order-first' : 'lg:order-last'
+				)}
 			>
-				<Title
-					variant='h3-large'
-					className='relative !mb-6 border-none'
-				>
+				<Title variant='subtitle' className='mb-6'>
 					{title}
 				</Title>
 				<TechStackList
-					text='Created with:'
+					label='Created with:'
 					techStack={techStack}
-					className='justify-center lg:justify-start mb-8'
+					className='mb-8 justify-center lg:justify-start'
 				/>
 				<p className='mb-8 text-base'>{description}</p>
 				{notes && (
-					<p className='mb-8 text-zinc-500 text-sm'>* {notes}</p>
+					<p className='mb-8 text-sm text-zinc-500'>* {notes}</p>
 				)}
 				{(previewLink || repositoryLink) && (
-					<div className='flex flex-wrap lg:flex-nowrap justify-center lg:justify-start items-center gap-4 mx-auto lg:mx-0 lg:max-w-full max-w-md'>
+					<div className='mx-auto flex max-w-md flex-wrap items-center justify-center gap-4 lg:mx-0 lg:max-w-full lg:flex-nowrap lg:justify-start'>
 						{previewLink && (
 							<Button
-								context='primary'
-								link={previewLink}
+								href={previewLink}
 								icon={faSquareArrowUpRight}
 							>
 								Preview
@@ -148,8 +137,8 @@ const PortfolioFrontEndItem: FC<PropsType> = ({
 						)}
 						{repositoryLink && (
 							<Button
-								context='secondary'
-								link={repositoryLink}
+								variant='secondary'
+								href={repositoryLink}
 								icon={faGithub}
 							>
 								GitHub
@@ -158,7 +147,7 @@ const PortfolioFrontEndItem: FC<PropsType> = ({
 					</div>
 				)}
 			</div>
-		</div>
+		</article>
 	)
 }
 

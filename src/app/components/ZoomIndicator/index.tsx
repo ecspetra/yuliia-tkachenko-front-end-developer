@@ -1,17 +1,15 @@
+import BackgroundSvgFill from '@/app/assets/images/BackgroundSvgFill'
 import { faMagnifyingGlassPlus } from '@fortawesome/free-solid-svg-icons'
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
-import dynamic from 'next/dynamic'
-
-const BackgroundSvgFill = dynamic(
-	() => import('@/app/assets/images/BackgroundSvgFill'),
-	{ ssr: false }
-)
 
 const ZoomIndicator = () => (
-	<span className='top-1/2 left-1/2 z-10 absolute flex justify-center items-center opacity-0 group-hover:opacity-100 rounded-full w-16 h-16 text-zinc-950 -translate-x-1/2 -translate-y-1/2 duration-300'>
+	<span
+		aria-hidden='true'
+		className='absolute left-1/2 top-1/2 z-10 flex h-16 w-16 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full text-zinc-950 opacity-0 duration-300 group-hover:opacity-100'
+	>
 		<BackgroundSvgFill borderRadius={32} />
 		<FontAwesomeIcon
-			className='z-20 relative size-5'
+			className='relative z-20 size-5'
 			icon={faMagnifyingGlassPlus}
 		/>
 	</span>
