@@ -21,7 +21,7 @@ export type DesignProject = {
 
 export const FRONT_END_DEVELOPER_PROJECTS_LIST: FrontEndProject[] = [
 	{
-		title: 'GradedReaders',
+		title: 'Graded Readers',
 		description:
 			'A web app for reading public-domain classics adapted to your language level. Choose a book, adjust its difficulty (A1–C2), and save words with sentence context for review.',
 		repositoryLink: 'https://github.com/ecspetra/graded-readers',
