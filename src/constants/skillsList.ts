@@ -1,4 +1,4 @@
-export type SkillCategory = 'frontend' | 'backend' | 'database' | 'tools'
+export type SkillCategory = 'markup' | 'frontend' | 'backend' | 'database' | 'tools'
 
 export type Skill = {
 	name: string
@@ -9,6 +9,10 @@ export const SKILL_CATEGORIES: Record<
 	SkillCategory,
 	{ label: string; textClassName: string }
 > = {
+	markup: {
+		label: 'markup',
+		textClassName: 'text-[#fff0a8]',
+	},
 	frontend: {
 		label: 'frontend',
 		textClassName: 'text-[#bfe6ff]',
@@ -38,11 +42,11 @@ export const SKILLS_LIST: Skill[] = [
 	{ name: 'PostgreSQL', category: 'database' },
 	{ name: 'Redux', category: 'frontend' },
 	{ name: 'TanStack', category: 'frontend' },
-	{ name: 'HTML', category: 'frontend' },
-	{ name: 'CSS', category: 'frontend' },
-	{ name: 'SASS', category: 'frontend' },
-	{ name: 'Tailwind', category: 'frontend' },
-	{ name: 'Bootstrap', category: 'frontend' },
+	{ name: 'HTML', category: 'markup' },
+	{ name: 'CSS', category: 'markup' },
+	{ name: 'SASS', category: 'markup' },
+	{ name: 'Tailwind', category: 'markup' },
+	{ name: 'Bootstrap', category: 'markup' },
 	{ name: 'Zod', category: 'backend' },
 	{ name: 'JQuery', category: 'frontend' },
 	{ name: 'C#', category: 'backend' },

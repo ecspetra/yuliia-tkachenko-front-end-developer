@@ -91,7 +91,7 @@ const PortfolioFrontEndItem: FC<PropsType> = ({
 						<a
 							href={image}
 							{...EXTERNAL_LINK_PROPS}
-							className='block h-full w-full'
+							className={cn('block h-full w-full', MEDIA_RADIUS)}
 						>
 							<Image
 								className={cn(
@@ -120,6 +120,7 @@ const PortfolioFrontEndItem: FC<PropsType> = ({
 					label='Created with:'
 					techStack={techStack}
 					className='mb-8 justify-center lg:justify-start'
+					justify='center'
 				/>
 				<p className='mb-8 text-base'>{description}</p>
 				{notes && (
