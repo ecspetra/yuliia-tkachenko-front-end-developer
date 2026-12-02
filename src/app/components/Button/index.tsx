@@ -60,7 +60,7 @@ const Button: FC<PropsType> = ({
 	const hasGradientFill = isPrimary || variant === 'icon-accent'
 
 	const wrapperClassName = cn(
-		'group relative block w-full outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-zinc-900 sm:w-fit',
+		'group relative block w-full sm:w-fit',
 		isPill(variant) ? 'rounded-[32px]' : 'rounded-full'
 	)
 

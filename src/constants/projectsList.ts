@@ -43,7 +43,6 @@ export const FRONT_END_DEVELOPER_PROJECTS_LIST: FrontEndProject[] = [
 		],
 		image: '/assets/videos/gradedreaders-poster.jpg',
 		video: '/assets/videos/gradedreaders.mp4',
-		notes: 'Still in active development',
 	},
 	{
 		title: 'Weather App',

@@ -10,7 +10,7 @@ type PropsType = {
 }
 
 const LINK_CLASSNAME =
-	'rounded-sm underline decoration-transparent outline-none duration-300 hover:text-white hover:decoration-current focus-visible:text-white focus-visible:decoration-current focus-visible:ring-1 focus-visible:ring-white'
+	'rounded-sm underline decoration-transparent duration-300 hover:text-white hover:decoration-current focus-visible:text-white focus-visible:decoration-current'
 
 const ContactValue: FC<{ contact: Contact }> = ({
 	contact: { href, value },
