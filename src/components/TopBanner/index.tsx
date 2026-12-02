@@ -22,7 +22,7 @@ const TopBanner = () => {
 	return (
 		<Section
 			id={SECTION_IDS.top}
-			containerClassName='flex min-h-screen flex-wrap items-center justify-center gap-16 py-32 lg:flex-nowrap lg:justify-between 2xl:py-60'
+			containerClassName='flex min-h-screen flex-wrap items-center justify-center gap-12 lg:gap-16 py-24 lg:flex-nowrap lg:justify-between 2xl:py-60'
 		>
 			<div className='relative z-10 order-2 flex w-full max-w-md flex-col items-center lg:order-1 lg:block lg:max-w-xl'>
 				<TitleAnimated />

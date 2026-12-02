@@ -15,7 +15,7 @@ const Experience = () => (
 		id={SECTION_IDS.experience}
 		isNarrow
 		className='w-full lg:overflow-visible'
-		containerClassName='relative px-4 py-16 2xl:py-36'
+		containerClassName='relative px-4 py-20 2xl:py-36'
 	>
 		<RadialGradientCircle
 			color='one'
@@ -31,7 +31,7 @@ const Experience = () => (
 			title='Experience'
 			titleClassName={HEADING_SPACING}
 		/>
-		<div className='mb-32'>
+		<div className='mb-24 sm:mb-40'>
 			{EXPERIENCE_LIST.map(item => (
 				<ExperienceItem
 					key={`${item.company}-${item.date}`}

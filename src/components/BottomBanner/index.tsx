@@ -23,7 +23,7 @@ const BottomBanner = () => {
 		<Section
 			id={SECTION_IDS.resume}
 			className='flex min-h-screen items-center justify-center bg-zinc-950 py-20 2xl:py-40'
-			containerClassName='relative z-10 flex h-full flex-wrap items-center justify-center gap-16 lg:flex-nowrap lg:justify-between'
+			containerClassName='relative z-10 flex h-full flex-wrap items-center justify-center gap-12 lg:gap-16 lg:flex-nowrap lg:justify-between'
 		>
 			<div className='relative mb-8 aspect-[400/481] h-full w-full max-w-[70vw] sm:max-w-[45vw] lg:mb-0 lg:max-w-[55vh] 2xl:max-w-xl'>
 				<BackgroundLinesShape className='absolute left-1/2 top-1/2 w-screen -translate-x-1/2 -translate-y-1/2 rotate-180 -scale-x-100 opacity-15 sm:w-[70vw] lg:max-h-[65vw] lg:w-[80vh] lg:max-w-[65vw] 2xl:w-[900px]' />

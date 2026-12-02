@@ -10,7 +10,7 @@ import { SKILLS_LIST } from '@/constants/skillsList'
 const Skills = () => (
 	<Section
 		id={SECTION_IDS.skills}
-		className='pb-16 pt-20 2xl:pb-40 2xl:pt-40'
+		className='py-20 2xl:py-40'
 		containerClassName='relative z-10 h-full'
 		background={
 			<div className='absolute left-0 top-0 h-full w-full overflow-hidden bg-zinc-950'>
