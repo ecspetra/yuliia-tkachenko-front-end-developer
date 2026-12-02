@@ -63,7 +63,7 @@ export const SKILLS_LIST: Skill[] = [
 ]
 
 const EXTRA_TECH_CATEGORIES: Record<string, SkillCategory> = {
-	SCSS: 'frontend',
+	SCSS: 'markup',
 	'TanStack Query': 'frontend',
 	'Radix UI': 'frontend',
 	'React Scroll Parallax': 'frontend',

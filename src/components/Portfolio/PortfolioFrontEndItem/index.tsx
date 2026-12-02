@@ -45,7 +45,7 @@ const PortfolioFrontEndItem: FC<PropsType> = ({
 	useParallax(SECTION_IDS.portfolio, [{ ref: circleRef, x: 100, y: 250 }])
 
 	return (
-		<article className='mb-14 flex flex-wrap items-start justify-center gap-16 last:mb-0 lg:mb-40 lg:flex-nowrap lg:justify-between'>
+		<div className='mb-14 flex flex-wrap items-start justify-center gap-16 last:mb-0 lg:mb-40 lg:flex-nowrap lg:justify-between'>
 			<div
 				className={cn(
 					'relative w-full sm:max-w-[80%] lg:max-w-[65%]',
@@ -148,7 +148,7 @@ const PortfolioFrontEndItem: FC<PropsType> = ({
 					</div>
 				)}
 			</div>
-		</article>
+		</div>
 	)
 }
 
