@@ -121,7 +121,7 @@ export const FRONT_END_DEVELOPER_PROJECTS_LIST: FrontEndProject[] = [
 			'A web audio player for discovering music: browse a feed of random tracks or search the iTunes catalog, and play 30-second previews in a custom-built player.',
 		repositoryLink: 'https://github.com/ecspetra/trackslyn',
 		previewLink: 'https://trackslyn.yuliia-tkachenko.dev/',
-		techStack: ['React', 'TypeScript', 'HTML', 'SCSS', 'Spotify API'],
+		techStack: ['React', 'TypeScript', 'HTML', 'SCSS', 'iTunes Search API'],
 		image: '/assets/videos/trackslyn-poster.jpg',
 		video: '/assets/videos/trackslyn.mp4',
 	},
