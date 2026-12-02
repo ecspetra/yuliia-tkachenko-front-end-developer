@@ -118,13 +118,12 @@ export const FRONT_END_DEVELOPER_PROJECTS_LIST: FrontEndProject[] = [
 	{
 		title: 'Music Preview Web Player',
 		description:
-			'A web audio player that connects to a user’s Spotify account and allows playback of track previews through a custom-built player interface.',
+			'A web audio player for discovering music: browse a feed of random tracks or search the iTunes catalog, and play 30-second previews in a custom-built player.',
 		repositoryLink: 'https://github.com/ecspetra/trackslyn',
 		previewLink: 'https://trackslyn.yuliia-tkachenko.dev/',
 		techStack: ['React', 'TypeScript', 'HTML', 'SCSS', 'Spotify API'],
 		image: '/assets/videos/trackslyn-poster.jpg',
 		video: '/assets/videos/trackslyn.mp4',
-		notes: "To access the project preview, users must be included in the project's allowlist on Spotify for Developers.",
 	},
 ]
 
