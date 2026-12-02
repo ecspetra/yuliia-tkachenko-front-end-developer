@@ -1,4 +1,14 @@
-export const EXPERIENCE_LIST = [
+export type Experience = {
+	company: string
+	country: string
+	job: string
+	date: string
+	description?: string
+	responsibilities?: string[]
+	techStack?: string[]
+}
+
+export const EXPERIENCE_LIST: Experience[] = [
 	{
 		company: 'D3 Security',
 		country: 'Vancouver, Canada',
@@ -74,7 +84,7 @@ export const EXPERIENCE_LIST = [
 	},
 ]
 
-export const VOLUNTEER_EXPERIENCE = {
+export const VOLUNTEER_EXPERIENCE: Experience = {
 	company: 'Byte',
 	country: 'Mariupol, Ukraine',
 	job: 'Mentor',

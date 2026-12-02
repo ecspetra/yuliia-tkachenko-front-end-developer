@@ -7,8 +7,6 @@ type PropsType = {
 	label: string
 }
 
-// Loads the video only when it gets close to the viewport, plays it only
-// while visible, and keeps the static poster for users who prefer reduced motion.
 const LazyVideo: FC<PropsType> = ({ src, poster, className, label }) => {
 	const videoRef = useRef<HTMLVideoElement>(null)
 	const [isSourceLoaded, setIsSourceLoaded] = useState(false)

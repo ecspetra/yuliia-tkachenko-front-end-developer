@@ -1,41 +1,38 @@
+import BackgroundSvgFill from '@/app/assets/images/BackgroundSvgFill'
 import Title from '@/app/components/Title'
 import useTextAnimation from '@/hooks/useTextAnimation'
-import { useRef } from 'react'
-import dynamic from 'next/dynamic'
+import { FC, ReactNode, forwardRef, useRef } from 'react'
 
-const BackgroundSvgFill = dynamic(
-	() => import('@/app/assets/images/BackgroundSvgFill'),
-	{ ssr: false }
+const Underlined = forwardRef<HTMLSpanElement, { children: ReactNode }>(
+	({ children }, ref) => (
+		<span className='relative'>
+			<span ref={ref} className='invisible'>
+				{children}
+			</span>
+			<span className='animate-grow-x absolute bottom-0 left-0 block h-0.5 w-full'>
+				<BackgroundSvgFill />
+			</span>
+		</span>
+	)
 )
 
-const TitleAnimated = () => {
-	const textRefOne = useRef<HTMLHeadingElement>(null)
-	const textRefTwo = useRef<HTMLHeadingElement>(null)
-	const textRefThree = useRef<HTMLHeadingElement>(null)
-	useTextAnimation(textRefOne, textRefTwo, textRefThree)
+Underlined.displayName = 'Underlined'
+
+const TitleAnimated: FC = () => {
+	const greetingRef = useRef<HTMLSpanElement>(null)
+	const firstNameRef = useRef<HTMLSpanElement>(null)
+	const lastNameRef = useRef<HTMLSpanElement>(null)
+
+	useTextAnimation([greetingRef, firstNameRef, lastNameRef])
 
 	return (
-		<Title variant='h1'>
-			<span className='text-zinc-400 mr-4 invisible' ref={textRefOne}>
+		<Title variant='display'>
+			<span ref={greetingRef} className='invisible mr-4 text-zinc-400'>
 				Hi! I&apos;m
 			</span>
-			<span className='relative'>
-				<span ref={textRefTwo} className='invisible'>
-					Yuliia
-				</span>
-				<span className='animated-border w-full h-0.5 block absolute bottom-0 left-0'>
-					<BackgroundSvgFill borderRadius={0} />
-				</span>
-			</span>
+			<Underlined ref={firstNameRef}>Yuliia</Underlined>
 			<br />
-			<span className='relative'>
-				<span ref={textRefThree} className='invisible'>
-					Tkachenko.
-				</span>
-				<span className='animated-border w-full h-0.5 block absolute bottom-0 left-0'>
-					<BackgroundSvgFill borderRadius={0} />
-				</span>
-			</span>
+			<Underlined ref={lastNameRef}>Tkachenko.</Underlined>
 		</Title>
 	)
 }

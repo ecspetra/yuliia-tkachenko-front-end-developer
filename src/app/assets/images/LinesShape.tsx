@@ -1,14 +1,15 @@
 import { FC } from 'react'
 
-interface PropsType {
-	className: string
+type PropsType = {
+	className?: string
 }
 
 const LinesShape: FC<PropsType> = ({ className }) => (
 	<svg
+		aria-hidden='true'
+		focusable='false'
 		xmlns='http://www.w3.org/2000/svg'
 		shapeRendering='geometricPrecision'
-		textRendering='geometricPrecision'
 		viewBox='0 0 300 300'
 		className={className}
 	>

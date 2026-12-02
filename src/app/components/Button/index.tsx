@@ -1,127 +1,106 @@
+import BackgroundSvgFill from '@/app/assets/images/BackgroundSvgFill'
+import RadialGradientCircle from '@/app/assets/images/RadialGradientCircle'
+import { EXTERNAL_LINK_PROPS } from '@/constants/links'
+import { cn } from '@/lib/cn'
 import { IconProp } from '@fortawesome/fontawesome-svg-core'
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
-import classNames from 'classnames'
-import dynamic from 'next/dynamic'
 import { FC, ReactNode } from 'react'
 
-const RadialGradientCircle = dynamic(
-	() => import('@/app/assets/images/RadialGradientCircle'),
-	{ ssr: false }
-)
-
-const BackgroundSvgFill = dynamic(
-	() => import('@/app/assets/images/BackgroundSvgFill'),
-	{ ssr: false }
-)
-
-const RESUME_FILE_NAME = 'Resume_Yuliia_Tkachenko_Software_Developer.pdf'
-const RESUME_LINK = `/resume/${RESUME_FILE_NAME}`
-
-const EXTERNAL_LINK_PROPS = {
-	target: '_blank',
-	rel: 'noopener noreferrer',
-} as const
-
-type ButtonContext = 'primary' | 'secondary' | 'icon-v1' | 'icon-v2'
+export type ButtonVariant =
+	| 'primary'
+	| 'secondary'
+	| 'icon-accent'
+	| 'icon-light'
 
 type PropsType = {
-	link?: string
-	icon?: IconProp
-	onClick?: () => void
+	variant?: ButtonVariant
 	children?: ReactNode
-	context?: ButtonContext
-	isDownloadLink?: boolean
-	isSmallButton?: boolean
-	buttonClassNames?: string
+	icon?: IconProp
+	href?: string
+	download?: string
+	onClick?: () => void
 	ariaLabel?: string
+	className?: string
 }
 
-const getContextClassNames = (
-	isSmallButton?: boolean
-): Record<ButtonContext, string> => ({
-	primary:
-		'text-sm sm:text-base h-[56px] overflow-hidden text-zinc-950 w-full lg:w-fit flex justify-center items-center px-6 py-4 rounded-[32px] group-hover:text-white group-hover:scale-[1.1] after:pointer-events-none after:duration-300 after:w-14 after:h-14 after:opacity-0 after:bg-zinc-900 after:absolute after:top-full after:rounded-full group-hover:after:w-[calc(100%-4px)] group-hover:after:h-[calc(100%-4px)] group-hover:after:top-1/2 group-hover:after:-translate-y-1/2 group-hover:after:opacity-100',
-	secondary:
-		'text-sm sm:text-base h-[56px] overflow-hidden bg-zinc-800 w-full lg:w-fit flex justify-center items-center border-2 border-zinc-700 px-6 py-4 rounded-[32px] group-hover:text-zinc-950 group-hover:border-white group-hover:scale-[1.1] after:pointer-events-none after:duration-300 after:w-14 after:h-14 after:opacity-0 after:bg-white after:absolute after:top-full group-hover:after:-translate-y-1/2 after:rounded-full group-hover:after:w-[calc(100%+2px)] group-hover:after:h-[calc(100%+2px)] group-hover:after:top-1/2 group-hover:after:opacity-100',
-	'icon-v1':
-		'w-14 h-14 sm:w-16 sm:h-16 bg-zinc-950 !text-2xl flex justify-center items-center rounded-full group-hover:text-zinc-950 group-hover:scale-[1.1]',
-	'icon-v2': `${
-		isSmallButton ? 'w-8 h-8' : 'w-14 h-14'
-	} sm:w-12 sm:h-12 bg-zinc-800 border-2 border-transparent !text-xl flex justify-center items-center rounded-full group-hover:text-zinc-950 group-hover:border-white group-hover:scale-[1.1] after:pointer-events-none after:duration-300 after:w-0 after:h-0 after:bg-white after:absolute after:top-1/2 after:left-1/2 after:-translate-x-1/2 after:-translate-y-1/2 after:rounded-full group-hover:after:w-full group-hover:after:h-full`,
-})
+const PILL_HOVER_FILL =
+	'after:pointer-events-none after:absolute after:top-full after:h-14 after:w-14 after:rounded-full after:opacity-0 after:duration-300 group-hover:after:top-1/2 group-hover:after:-translate-y-1/2 group-hover:after:opacity-100'
 
-const CONTEXT_ROUNDED: Record<ButtonContext, string> = {
-	primary: 'rounded-[32px]',
-	secondary: 'rounded-[32px]',
-	'icon-v1': 'rounded-full',
-	'icon-v2': 'rounded-full',
+const VARIANT_CLASSNAMES: Record<ButtonVariant, string> = {
+	primary: cn(
+		'flex h-14 w-full items-center justify-center overflow-hidden rounded-[32px] px-6 py-4 text-sm text-zinc-950 group-hover:scale-110 group-hover:text-white sm:text-base lg:w-fit 2xl:text-lg',
+		PILL_HOVER_FILL,
+		'after:bg-zinc-900 group-hover:after:h-[calc(100%-4px)] group-hover:after:w-[calc(100%-4px)]'
+	),
+	secondary: cn(
+		'flex h-14 w-full items-center justify-center overflow-hidden rounded-[32px] border-2 border-zinc-700 bg-zinc-800 px-6 py-4 text-sm group-hover:scale-110 group-hover:border-white group-hover:text-zinc-950 sm:text-base lg:w-fit 2xl:text-lg',
+		PILL_HOVER_FILL,
+		'after:bg-white group-hover:after:h-[calc(100%+2px)] group-hover:after:w-[calc(100%+2px)]'
+	),
+	'icon-accent':
+		'flex h-14 w-14 items-center justify-center rounded-full bg-zinc-950 text-2xl group-hover:scale-110 group-hover:text-zinc-950 sm:h-16 sm:w-16',
+	'icon-light':
+		'flex h-14 w-14 items-center justify-center rounded-full border-2 border-transparent bg-zinc-800 text-xl after:pointer-events-none after:absolute after:left-1/2 after:top-1/2 after:h-0 after:w-0 after:-translate-x-1/2 after:-translate-y-1/2 after:rounded-full after:bg-white after:duration-300 group-hover:scale-110 group-hover:border-white group-hover:text-zinc-950 group-hover:after:h-full group-hover:after:w-full sm:h-12 sm:w-12',
 }
+
+const isPill = (variant: ButtonVariant) =>
+	variant === 'primary' || variant === 'secondary'
 
 const Button: FC<PropsType> = ({
-	link,
-	icon,
-	onClick,
+	variant = 'primary',
 	children,
-	context = 'primary',
-	isDownloadLink = false,
-	isSmallButton,
-	buttonClassNames = '',
+	icon,
+	href,
+	download,
+	onClick,
 	ariaLabel,
+	className,
 }) => {
-	const isPrimary = context === 'primary'
-	const isSecondary = context === 'secondary'
-	const isIconV1 = context === 'icon-v1'
-	const CONTEXT_CLASSNAMES = getContextClassNames(isSmallButton)
+	const isPrimary = variant === 'primary'
+	const hasGradientFill = isPrimary || variant === 'icon-accent'
 
-	const href = isPrimary && isDownloadLink ? RESUME_LINK : link
-	const download = isPrimary && isDownloadLink ? RESUME_FILE_NAME : undefined
-
-	const showRadialGradient = isPrimary || isSecondary
-	const showBackgroundFill = isPrimary || isIconV1
-
-	const wrapperClassNames = classNames(
-		'group block relative w-full sm:w-fit outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-zinc-900',
-		CONTEXT_ROUNDED[context]
+	const wrapperClassName = cn(
+		'group relative block w-full outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-zinc-900 sm:w-fit',
+		isPill(variant) ? 'rounded-[32px]' : 'rounded-full'
 	)
 
 	const content = (
 		<>
-			{showRadialGradient && (
+			{isPill(variant) && (
 				<RadialGradientCircle
-					color='global-color-two'
-					className='top-[calc(50%+10px)] group-hover:top-[calc(50%+40px)] absolute opacity-0 group-hover:opacity-20 w-[100%] h-[100%] scale-x-[6] group-hover:scale-x-[7] scale-y-[4] group-hover:scale-y-[5] -translate-y-1/2 duration-700 pointer-events-none'
+					color='two'
+					className='pointer-events-none absolute top-[calc(50%+10px)] h-full w-full -translate-y-1/2 scale-x-[6] scale-y-[4] opacity-0 duration-700 group-hover:top-[calc(50%+40px)] group-hover:scale-x-[7] group-hover:scale-y-[5] group-hover:opacity-20'
 				/>
 			)}
 			<span
-				className={classNames(
-					'relative duration-300 text-base 2xl:text-lg font-bold cursor-pointer',
-					CONTEXT_CLASSNAMES[context],
-					buttonClassNames
+				className={cn(
+					'relative cursor-pointer font-bold duration-300',
+					VARIANT_CLASSNAMES[variant],
+					className
 				)}
 			>
-				{showBackgroundFill && (
+				{hasGradientFill && (
 					<BackgroundSvgFill
 						borderRadius={isPrimary ? 30 : 32}
 						className={
 							isPrimary
 								? undefined
-								: 'scale-0 group-hover:scale-100 duration-300'
+								: 'scale-0 duration-300 group-hover:scale-100'
 						}
 					/>
 				)}
 				{children && (
-					<span className='z-20 relative duration-300'>
+					<span className='relative z-20 duration-300'>
 						{children}
 					</span>
 				)}
 				{icon && (
 					<FontAwesomeIcon
 						icon={icon}
-						className={classNames('relative z-20 size-5', {
-							'ml-2 group-hover:ml-7':
-								isPrimary || Boolean(children),
-							'group-hover:w-7 group-hover:h-7 duration-300':
-								isPrimary || isSecondary,
+						className={cn('relative z-20 size-5', {
+							'ml-2 group-hover:ml-7': children,
+							'duration-300 group-hover:h-7 group-hover:w-7':
+								isPill(variant),
 						})}
 					/>
 				)}
@@ -133,7 +112,7 @@ const Button: FC<PropsType> = ({
 		return (
 			<button
 				type='button'
-				className={wrapperClassNames}
+				className={wrapperClassName}
 				onClick={onClick}
 				aria-label={ariaLabel}
 			>
@@ -146,7 +125,7 @@ const Button: FC<PropsType> = ({
 		<a
 			href={href}
 			download={download}
-			className={wrapperClassNames}
+			className={wrapperClassName}
 			onClick={onClick}
 			aria-label={ariaLabel}
 			{...(download ? {} : EXTERNAL_LINK_PROPS)}

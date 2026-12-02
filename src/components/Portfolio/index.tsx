@@ -1,94 +1,83 @@
-import Title from '@/app/components/Title'
+import CircleShape from '@/app/assets/images/CircleShape'
+import RadialGradientCircle from '@/app/assets/images/RadialGradientCircle'
+import Section from '@/app/components/Section'
+import SectionHeading from '@/app/components/SectionHeading'
+import PortfolioFrontEndItem from '@/components/Portfolio/PortfolioFrontEndItem'
+import PortfolioUIUXDesignItem from '@/components/Portfolio/PortfolioUIUXDesignItem'
+import { SECTION_IDS } from '@/constants/anchors'
 import {
 	FRONT_END_DEVELOPER_PROJECTS_LIST,
 	UI_UX_DESIGNER_PROJECTS_LIST,
 } from '@/constants/projectsList'
-import PortfolioFrontEndItem from '@/components/Portfolio/PortfolioFrontEndItem'
-import PortfolioUIUXDesignItem from '@/components/Portfolio/PortfolioUIUXDesignItem'
-import { useRef } from 'react'
 import useParallax from '@/hooks/useParallax'
-import dynamic from 'next/dynamic'
+import { useRef } from 'react'
 
-const RadialGradientCircle = dynamic(
-	() => import('@/app/assets/images/RadialGradientCircle'),
-	{ ssr: false }
-)
-
-const CircleShape = dynamic(() => import('@/app/assets/images/CircleShape'), {
-	ssr: false,
-})
+const HEADING_CLASSNAME = 'mx-auto max-w-2xl'
+const TITLE_SPACING = 'mb-16 lg:mb-20 2xl:mb-40'
 
 const Portfolio = () => {
 	const circleRef = useRef<HTMLDivElement>(null)
-	useParallax(
-		[
-			{
-				shapeRef: circleRef,
-				shiftXValue: -100,
-				shiftYValue: 150,
-			},
-		],
-		'portfolio--designer'
-	)
+	useParallax(SECTION_IDS.designPortfolio, [
+		{ ref: circleRef, x: -100, y: 150 },
+	])
 
 	return (
-		<div className='w-screen overflow-hidden' id='portfolio'>
-			<div className='container xl:max-w-6xl mx-auto px-6 py-20 2xl:py-40'>
-				<div className='max-w-2xl mx-auto text-center relative z-40'>
-					<Title variant='h3' className='flex justify-center'>
-						Portfolio
-					</Title>
-					<Title className='!mb-16 lg:!mb-20 2xl:!mb-40'>
-						A few of my pet projects from Software Developer
-						portfolio
-					</Title>
-				</div>
-				<div className='w-full flex flex-wrap justify-center items-stretch gap-4 mb-20 lg:mb-40'>
-					{FRONT_END_DEVELOPER_PROJECTS_LIST.map((item, idx) => (
-						<PortfolioFrontEndItem
-							key={idx}
-							project={item}
-							isEven={idx % 2 === 0}
-							idx={idx}
-						/>
-					))}
-				</div>
-				<div
-					className='max-w-2xl mx-auto text-center relative z-40'
-					id='portfolio--designer'
-				>
-					<Title variant='h3' className='flex justify-center'>
-						Portfolio
-					</Title>
-					<Title className='!mb-16 lg:!mb-20 2xl:!mb-40'>
-						A few of my pet projects from UI/UX designer portfolio
-					</Title>
-				</div>
-				<div className='relative grid grid-cols-3 gap-4 max-w-2xl mx-auto'>
-					<RadialGradientCircle
-						color='global-color-one'
-						className='w-[180vw] h-[180vw] sm:w-[120vw] sm:h-[120vw] lg:w-[120vh] lg:h-[120vh] 2xl:w-[1300px] 2xl:h-[1300px] absolute top-1/2 left-1/2 -translate-y-1/2 -translate-x-1/2 opacity-30'
+		<Section
+			id={SECTION_IDS.portfolio}
+			isNarrow
+			containerClassName='py-20 2xl:py-40'
+		>
+			<SectionHeading
+				kicker='Portfolio'
+				kickerClassName='flex justify-center'
+				title='A few of my pet projects from Software Developer portfolio'
+				className={HEADING_CLASSNAME}
+				titleClassName={TITLE_SPACING}
+			/>
+			<div className='mb-20 flex w-full flex-wrap items-stretch justify-center gap-4 lg:mb-40'>
+				{FRONT_END_DEVELOPER_PROJECTS_LIST.map((project, idx) => (
+					<PortfolioFrontEndItem
+						key={project.title}
+						project={project}
+						isReversed={idx % 2 === 0}
+						hasSecondaryGlow={idx !== 2}
+						hasFloatingCircle={idx === 1}
 					/>
-					<RadialGradientCircle
-						color='global-color-three'
-						className='w-[160vw] h-[160vw] sm:w-[100vw] sm:h-[100vw] lg:w-[100vh] lg:h-[100vh] 2xl:w-[1000px] 2xl:h-[1000px] absolute top-[80%] left-[75%] -translate-y-1/2 -translate-x-1/2 opacity-30'
-					/>
-					<div
-						ref={circleRef}
-						className='w-4 h-4 absolute bottom-[60%] -right-[20%] z-20 invisible'
-					>
-						<CircleShape className='absolute top-1/2 left-1/2 -translate-y-1/2 -translate-x-1/2' />
-					</div>
-					{UI_UX_DESIGNER_PROJECTS_LIST.map((item, idx) => (
-						<PortfolioUIUXDesignItem
-							key={idx}
-							image={item}
-							idx={idx}
-						/>
-					))}
-				</div>
+				))}
 			</div>
-		</div>
+			<div id={SECTION_IDS.designPortfolio}>
+				<SectionHeading
+					kicker='Portfolio'
+					kickerClassName='flex justify-center'
+					title='A few of my pet projects from UI/UX designer portfolio'
+					className={HEADING_CLASSNAME}
+					titleClassName={TITLE_SPACING}
+				/>
+			</div>
+			<div className='relative mx-auto grid max-w-2xl grid-cols-3 gap-4'>
+				<RadialGradientCircle
+					color='one'
+					className='absolute left-1/2 top-1/2 h-[180vw] w-[180vw] -translate-x-1/2 -translate-y-1/2 opacity-30 sm:h-[120vw] sm:w-[120vw] lg:h-[120vh] lg:w-[120vh] 2xl:h-[1300px] 2xl:w-[1300px]'
+				/>
+				<RadialGradientCircle
+					color='three'
+					className='absolute left-[75%] top-[80%] h-[160vw] w-[160vw] -translate-x-1/2 -translate-y-1/2 opacity-30 sm:h-[100vw] sm:w-[100vw] lg:h-[100vh] lg:w-[100vh] 2xl:h-[1000px] 2xl:w-[1000px]'
+				/>
+				<div
+					ref={circleRef}
+					className='invisible absolute -right-[20%] bottom-[60%] z-20 h-4 w-4'
+				>
+					<CircleShape className='absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2' />
+				</div>
+				{UI_UX_DESIGNER_PROJECTS_LIST.map((project, idx) => (
+					<PortfolioUIUXDesignItem
+						key={project.title}
+						project={project}
+						index={idx}
+					/>
+				))}
+			</div>
+		</Section>
 	)
 }
 
