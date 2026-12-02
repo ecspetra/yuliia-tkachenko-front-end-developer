@@ -21,12 +21,12 @@ const PortfolioUIUXDesignItem: FC<PropsType> = ({
 	return (
 		<div
 			ref={itemRef}
-			className='relative z-10 aspect-[300/647] w-full overflow-hidden rounded-xl bg-zinc-800 sm:rounded-3xl'
+			className='relative z-10 aspect-[300/647] w-full overflow-hidden rounded-xl bg-zinc-800 has-[:focus-visible]:outline sm:rounded-3xl'
 		>
 			<a
 				href={fullSizeSrc}
 				{...EXTERNAL_LINK_PROPS}
-				className='group relative block h-full w-full rounded-xl outline-none focus-visible:border-[6px] focus-visible:border-white sm:rounded-3xl'
+				className='group relative block h-full w-full rounded-xl focus-visible:outline-none sm:rounded-3xl'
 			>
 				<BackgroundSvgFill
 					borderRadius={24}

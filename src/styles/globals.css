@@ -45,4 +45,16 @@
 	svg {
 		cursor: inherit;
 	}
+
+	*,
+	::before,
+	::after {
+		outline-color: theme('colors.zinc.400');
+		outline-offset: 2px;
+		outline-width: 2px;
+	}
+
+	:focus-visible {
+		outline-style: solid;
+	}
 }
