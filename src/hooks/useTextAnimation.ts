@@ -9,9 +9,8 @@ const createCharsAnimation = (chars: HTMLElement[] | null) =>
 		{ y: 0, opacity: 1, stagger: 0.05, duration: 5, ease: 'power4.out' }
 	)
 
-const useTextAnimation = (refs: RefObject<HTMLElement>[]) => {
+const useTextAnimation = (refs: RefObject<HTMLElement | null>[]) => {
 	const refsRef = useRef(refs)
-	refsRef.current = refs
 
 	useEffect(() => {
 		const elements = refsRef.current.map(ref => ref.current)
