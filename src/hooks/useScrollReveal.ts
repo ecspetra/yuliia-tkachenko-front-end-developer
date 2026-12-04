@@ -8,7 +8,7 @@ type Options = {
 }
 
 const useScrollReveal = (
-	ref: RefObject<HTMLElement>,
+	ref: RefObject<HTMLElement | null>,
 	{ offsetY = 200, duration = 1, delay = 0 }: Options = {}
 ) => {
 	useEffect(() => {
