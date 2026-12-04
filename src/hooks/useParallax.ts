@@ -2,14 +2,13 @@ import { DESKTOP_QUERY, gsap } from '@/lib/gsap'
 import { RefObject, useEffect, useRef } from 'react'
 
 export type ParallaxShape = {
-	ref: RefObject<HTMLElement>
+	ref: RefObject<HTMLElement | null>
 	x?: number
 	y?: number
 }
 
 const useParallax = (triggerId: string, shapes: ParallaxShape[]) => {
 	const shapesRef = useRef(shapes)
-	shapesRef.current = shapes
 
 	useEffect(() => {
 		const mm = gsap.matchMedia()
