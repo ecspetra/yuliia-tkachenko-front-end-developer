@@ -26,7 +26,7 @@ const TitleAnimated: FC = () => {
 	useTextAnimation([greetingRef, firstNameRef, lastNameRef])
 
 	return (
-		<Title variant='display'>
+		<Title variant='display' className='text-center lg:text-left'>
 			<span ref={greetingRef} className='invisible mr-4 text-zinc-400'>
 				Hi! I&apos;m
 			</span>
