@@ -57,8 +57,8 @@ Then open [http://localhost:3000](http://localhost:3000). Use `npm run dev -- -p
 | Command | What it does |
 | --- | --- |
 | `npm run dev` | Starts the development server with hot reload |
-| `npm run build` | Builds an optimized production bundle in `.next/` |
-| `npm run start` | Serves the production build (run `build` first) |
+| `npm run build` | Builds the static site into `out/` |
+| `npm run start` | Serves `out/` locally with [`serve`](https://github.com/vercel/serve) to preview the production build (run `build` first; `npm start -- -l 4000` changes the port) |
 | `npm run lint` | Runs ESLint on the project |
 
 No environment variables are needed.
@@ -73,15 +73,16 @@ No environment variables are needed.
 
 Each push to the main branch triggers a new deployment.
 
-### Any Node.js server
+### Any static host
+
+The project is built as a static export (`output: 'export'` in `next.config.js`), so no Node.js server is needed:
 
 ```bash
 npm ci
-npm run build
-npm run start            # serves on port 3000; set PORT to change it
+npm run build            # writes the site to out/
 ```
 
-For long-running hosting, run it under a process manager such as `pm2` or in a container, with a reverse proxy (for example nginx) in front.
+Upload the contents of `out/` to any static host (GitHub Pages, Netlify, Cloudflare Pages, S3, nginx, and so on).
 
 ## Project structure
 
